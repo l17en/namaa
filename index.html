@@ -1,0 +1,2568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نماء | Namaa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0d1a33;
+    --navy:#152a52;
+    --btn-bg:#152a52;
+    --navy-mid:#1c3564;
+    --cream:#f8f5ee;
+    --paper:#ffffff;
+    --gold:#cf9f2e;
+    --gold-light:#e8c96a;
+    --beige:#f9eed3;
+    --beige-border:#eddcae;
+    --muted:#7c8398;
+    --line:#e7e2d6;
+    --shadow: 0 10px 30px rgba(21,42,82,0.08);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#2b2f36;
+    font-family:'Manrope',sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:40px 12px;
+  }
+  .device{
+    width:390px;
+    max-width:100%;
+    background:var(--cream);
+    border-radius:34px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.45);
+    overflow:hidden;
+    position:relative;
+    min-height:820px;
+    border:6px solid #1a1c20;
+    transition:background .25s ease;
+  }
+  .device.dark-mode{
+    --cream:#10162a;
+    --paper:#1b2440;
+    --navy:#eef1fb;
+    --muted:#9aa3c0;
+    --line:#2a3350;
+    --beige:#241f10;
+    --beige-border:#463c1e;
+  }
+
+  /* ---------- Realistic device chrome ---------- */
+  .status-bar{
+    position:absolute;
+    top:0; left:0; right:0;
+    height:46px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 26px;
+    z-index:50;
+    color:var(--navy);
+    font-family:'Manrope',sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    letter-spacing:0.2px;
+    pointer-events:none;
+    transition:color .25s ease;
+  }
+  .status-bar .status-icons{display:flex; align-items:center; gap:5px;}
+  .status-bar svg{display:block;}
+  .device:has(#screen-splash.active) .status-bar{color:#eaf0fb;}
+  .notch{
+    position:absolute;
+    top:8px; left:50%; transform:translateX(-50%);
+    width:96px; height:26px;
+    background:#0c0d10;
+    border-radius:16px;
+    z-index:60;
+    pointer-events:none;
+  }
+  .home-indicator{
+    position:absolute;
+    bottom:7px; left:50%; transform:translateX(-50%);
+    width:126px; height:5px;
+    border-radius:3px;
+    background:var(--navy);
+    opacity:0.28;
+    z-index:60;
+    pointer-events:none;
+    transition:background-color .25s ease, opacity .25s ease;
+  }
+  .device:has(#screen-splash.active) .home-indicator{background:#eaf0fb; opacity:0.5;}
+  .screen{
+    display:none;
+    flex-direction:column;
+    min-height:820px;
+    padding:54px 22px 100px 22px;
+    position:relative;
+    animation:fadeIn .25s ease;
+  }
+  .screen.active{display:flex;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:8px;
+  }
+  .icon-btn{
+    width:38px;height:38px;
+    display:flex;align-items:center;justify-content:center;
+    background:none;border:none;cursor:pointer;
+    color:var(--navy);
+  }
+  .icon-btn svg{width:22px;height:22px;}
+  .brand{
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    cursor:pointer;
+  }
+  .brand-mark{
+    display:flex;align-items:center;gap:6px;
+    font-family:'Amiri',serif;
+    font-size:26px;
+    color:var(--navy);
+    font-weight:700;
+    letter-spacing:1px;
+  }
+  .brand-mark .en-n{
+    font-family:'Playfair Display',serif;
+    font-size:26px;
+    font-weight:700;
+    position:relative;
+  }
+  .brand-mark .en-n::after{
+    content:"";
+    position:absolute;
+    left:2px; top:-2px;
+    width:7px;height:9px;
+    border-radius:50% 50% 50% 0;
+    background:#8fb7d8;
+    transform:rotate(-40deg);
+  }
+  .brand-tag{
+    font-size:9px;
+    color:var(--navy);
+    letter-spacing:1px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .brand-tag::before,.brand-tag::after{content:"";width:14px;height:1px;background:var(--navy);}
+
+  /* ---------- headings ---------- */
+  h1.page-title{
+    font-family:'Playfair Display',serif;
+    color:var(--navy);
+    font-size:27px;
+    text-align:center;
+    line-height:1.28;
+    letter-spacing:0.2px;
+    margin:18px 0 22px 0;
+    font-weight:700;
+  }
+
+  /* ---------- Bottom Nav ---------- */
+  .bottom-nav{
+    position:absolute;
+    bottom:18px; left:22px; right:22px;
+    background:var(--paper);
+    border:1.4px solid var(--navy);
+    border-radius:30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    padding:10px 6px;
+  }
+  .bottom-nav button{
+    background:none;border:none;cursor:pointer;
+    width:36px;height:36px;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--navy);
+    border-radius:50%;
+    transition:background .15s;
+  }
+  .bottom-nav button.active{background:var(--btn-bg); color:#fff;}
+  .bottom-nav svg{width:19px;height:19px;}
+
+  /* ---------- Buttons ---------- */
+  .btn-primary{
+    background:var(--btn-bg);
+    color:#fff;
+    border:none;
+    border-radius:30px;
+    padding:15px 20px;
+    font-family:'Playfair Display',serif;
+    font-size:16.5px;
+    font-weight:700;
+    letter-spacing:0.3px;
+    cursor:pointer;
+    box-shadow:0 8px 18px rgba(21,42,82,0.25);
+    width:100%;
+  }
+  .btn-primary:active{transform:translateY(1px);}
+
+  /* ---------- Get Started ---------- */
+  #screen-splash{align-items:center;justify-content:center; padding:0;}
+  .splash-bg{
+    width:100%;height:100%;min-height:820px;
+    background:linear-gradient(180deg,#0a1730 0%, #2c4d84 45%, #3a5c93 65%, #0a1730 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .splash-bg .brand-mark, .splash-bg .brand-tag{color:#eaf0fb;}
+  .splash-bg .brand-mark .en-n::after{background:#8fb7d8;}
+
+  #screen-onboard{align-items:center; padding-top:220px;}
+  #screen-onboard .brand{margin-bottom:70px;}
+  #screen-onboard .btn-primary{width:auto; padding:15px 55px; margin-top:60px;}
+
+  /* ---------- Login ---------- */
+  #screen-login .brand{margin:10px 0 50px 0;}
+  #screen-login h1.page-title{font-size:30px; margin-top:0;}
+  .field{
+    width:100%;
+    border:1.4px solid var(--navy);
+    border-radius:26px;
+    padding:16px 18px;
+    font-size:14px;
+    font-family:'Manrope',sans-serif;
+    color:var(--navy);
+    margin-bottom:10px;
+    background:transparent;
+  }
+  .field::placeholder{color:#a9adb8; font-style:italic;}
+  .field.field-invalid{border-color:#c23327;}
+  .field-error{
+    font-size:11px;
+    color:#c23327;
+    font-weight:600;
+    margin:-4px 0 8px 8px;
+    display:none;
+  }
+  .field-error.show{display:block;}
+  .field-hint{
+    font-size:11px;
+    color:var(--muted);
+    margin-bottom:4px;
+    padding-left:6px;
+  }
+  .forgot{
+    display:block;
+    text-align:right;
+    font-size:12px;
+    font-style:italic;
+    color:var(--navy);
+    font-weight:600;
+    margin:8px 0 20px 0;
+    text-decoration:none;
+  }
+  .signup-line{
+    text-align:center;
+    margin-top:18px;
+    font-size:13px;
+    color:var(--navy);
+  }
+  .signup-line b{cursor:pointer;}
+
+  /* ---------- Home ---------- */
+  .coin-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--btn-bg);
+    color:#fff;
+    border-radius:24px;
+    padding:8px 16px;
+    font-weight:700;
+    font-size:15px;
+    width:fit-content;
+    margin-bottom:16px;
+  }
+  .coin-pill .coin-ico{width:20px;height:20px;}
+  h2.hello{
+    font-family:'Playfair Display',serif;
+    color:var(--navy);
+    font-size:29px;
+    font-weight:700;
+    letter-spacing:0.2px;
+    margin-bottom:5px;
+  }
+  .subtitle{
+    font-style:italic;
+    font-weight:500;
+    color:var(--navy);
+    font-size:13px;
+    opacity:0.85;
+    margin-bottom:18px;
+  }
+  .home-search-wrap{
+    position:relative;
+    margin-bottom:8px;
+  }
+  .search-field{
+    width:100%;
+    border:1.4px solid var(--navy);
+    border-radius:24px;
+    padding:14px 50px 14px 18px;
+    font-size:13px;
+    font-style:italic;
+    color:var(--navy);
+    background:transparent;
+  }
+  .search-field::placeholder{color:#a9adb8;}
+  .home-send-btn{
+    position:absolute;
+    top:50%; right:6px; transform:translateY(-50%);
+    width:34px;height:34px;border-radius:50%;
+    background:var(--btn-bg); border:none;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff; cursor:pointer;
+  }
+  .home-send-btn svg{width:15px;height:15px;}
+  #home-chat-messages{
+    display:flex; flex-direction:column; gap:10px;
+    margin:14px 0;
+  }
+  #home-chat-messages:empty{margin:0;}
+  .card-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .feature-card{
+    background:var(--paper);
+    border-radius:18px;
+    padding:16px 14px;
+    box-shadow:var(--shadow);
+    text-align:center;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    transition:transform .15s;
+  }
+  .feature-card:active{transform:scale(0.97);}
+  .feature-card h3{
+    font-family:'Playfair Display',serif;
+    color:var(--navy);
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:0.1px;
+    margin-bottom:8px;
+    line-height:1.32;
+  }
+  .feature-card p{
+    font-size:11px;
+    font-weight:500;
+    color:var(--muted);
+    line-height:1.5;
+    margin-bottom:12px;
+    flex:1;
+  }
+  .feature-card .art{
+    width:56px;height:56px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .feature-card .art svg{width:44px;height:44px;}
+
+  /* ---------- Generic feature/upload screens ---------- */
+  .center-icon{
+    display:flex;align-items:center;justify-content:center;
+    margin:20px auto 18px auto;
+  }
+  .center-icon svg{width:110px;height:110px;}
+  .desc-text{
+    text-align:center;
+    color:var(--navy);
+    font-size:13.5px;
+    line-height:1.6;
+    margin-bottom:22px;
+    padding:0 4px;
+  }
+  .upload-card{
+    background:var(--paper);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    padding:34px 20px;
+    text-align:center;
+    cursor:pointer;
+    margin-bottom:22px;
+  }
+  .upload-card svg{width:46px;height:46px; color:var(--navy); margin-bottom:12px;}
+  .upload-card p{color:var(--navy); font-size:13.5px; line-height:1.5;}
+  .link-field-wrap{
+    display:flex;align-items:center;
+    border:1.4px solid var(--navy);
+    border-radius:26px;
+    padding:14px 18px;
+    margin-bottom:26px;
+    background:var(--paper);
+  }
+  .link-field-wrap input{
+    border:none;outline:none;flex:1;
+    font-size:13px;font-style:italic;color:#a9adb8;
+    background:none;
+  }
+  .secure-note{
+    text-align:center;
+    font-size:11.5px;
+    color:var(--muted);
+    margin-top:14px;
+  }
+  .upload-card.has-file{border:1.6px dashed #3fb872;}
+  .upload-card .file-name{
+    font-size:12px; font-weight:700; color:var(--navy);
+    margin-top:6px; word-break:break-all;
+  }
+  .btn-primary.loading{opacity:0.75; cursor:wait;}
+  .btn-primary .spinner{
+    display:inline-block; width:14px; height:14px;
+    border:2px solid rgba(255,255,255,0.4); border-top-color:#fff;
+    border-radius:50%; margin-right:8px; vertical-align:-2px;
+    animation:spin .7s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .analysis-result{
+    background:var(--paper);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    padding:18px;
+    margin-top:18px;
+    animation:fadeIn .3s ease;
+  }
+  .analysis-result h4{
+    font-family:'Playfair Display',serif;
+    color:var(--navy); font-size:15px; font-weight:700; margin-bottom:8px;
+  }
+  .analysis-result ul{margin:8px 0 0 18px; padding:0;}
+  .analysis-result li{font-size:12px; color:var(--navy); line-height:1.7;}
+  .analysis-result p{font-size:12.5px; color:var(--navy); line-height:1.7;}
+  .analysis-result .watch-out{
+    margin-top:10px; padding-top:10px; border-top:1px solid var(--line);
+    font-size:12px; color:#b3661e;
+  }
+  .risk-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:5px 14px; border-radius:14px;
+    font-size:11.5px; font-weight:800; letter-spacing:0.3px;
+    margin-bottom:10px;
+  }
+  .risk-badge.low{background:#e3f7ea; color:#1c8a4b;}
+  .risk-badge.medium{background:#fff3d9; color:#a9720e;}
+  .risk-badge.high{background:#fde4e2; color:#c23327;}
+
+  /* ---------- Rewards ---------- */
+  .balance-card{
+    background:var(--btn-bg);
+    border-radius:20px;
+    padding:18px 20px;
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:16px;
+    box-shadow:var(--shadow);
+  }
+  .balance-left{display:flex;align-items:center;gap:14px;}
+  .balance-left svg{width:44px;height:44px;}
+  .balance-num{color:#fff; font-size:24px; font-weight:800;}
+  .balance-sub{color:#c9d3e8; font-size:11px;}
+  .balance-right{text-align:right;}
+  .balance-right .lbl{color:#c9d3e8; font-size:10.5px; margin-bottom:6px;}
+  .pill-btn-sm{
+    background:#2a3f6e; color:#fff; border:none;
+    border-radius:16px; padding:6px 12px; font-size:11px;
+    display:inline-flex; align-items:center; gap:4px; cursor:pointer;
+  }
+  .bank-card{
+    background:var(--beige);
+    border:1px solid var(--beige-border);
+    border-radius:18px;
+    padding:14px 16px;
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:18px;
+  }
+  .bank-card svg{width:30px;height:30px; color:var(--navy); flex-shrink:0;}
+  .bank-card .txt{flex:1;}
+  .bank-card .txt h4{font-size:13.5px; color:var(--navy); font-weight:700;}
+  .bank-card .txt p{font-size:10.5px; color:var(--muted); margin-top:2px;}
+  .bank-logo{
+    width:34px;height:34px;background:#7a1f2b;border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff; font-size:16px; font-weight:800; flex-shrink:0;
+  }
+  .tasks-card{
+    background:var(--paper);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    padding:18px;
+    margin-bottom:20px;
+  }
+  .tasks-card h3{
+    font-family:'Playfair Display',serif;
+    color:var(--navy);
+    font-size:19px;
+    font-weight:700;
+    margin-bottom:12px;
+  }
+  .task-row{
+    display:flex;align-items:center;gap:10px;
+    background:var(--cream);
+    border-radius:10px;
+    padding:10px 12px;
+    margin-bottom:8px;
+  }
+  .task-row .t-ico{width:26px;height:26px; color:var(--navy); flex-shrink:0;}
+  .task-row .t-name{flex:1; font-size:12px; color:var(--navy);}
+  .task-row .t-pts{font-size:12px; font-weight:700; color:var(--navy); display:flex; align-items:center; gap:4px;}
+  .task-row{cursor:pointer; transition:opacity .2s;}
+  .task-row.done{opacity:0.5; cursor:default;}
+  .task-row.done .t-name{text-decoration:line-through;}
+
+  /* ---------- Radio question screen ---------- */
+  .question-card{
+    background:var(--paper);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+    padding:20px;
+  }
+  .question-text{
+    font-family:'Playfair Display',serif;
+    color:var(--navy);
+    font-size:19px;
+    text-align:center;
+    margin-bottom:20px;
+    line-height:1.4;
+  }
+  .radio-opt{
+    display:flex;align-items:center;justify-content:space-between;
+    border:1.4px solid var(--navy);
+    border-radius:24px;
+    padding:14px 16px;
+    margin-bottom:14px;
+    cursor:pointer;
+  }
+  .radio-opt .label-txt{font-size:13px; color:var(--navy); display:flex; align-items:center; gap:6px;}
+  .badge{
+    font-size:10px;font-weight:700;color:#fff;
+    padding:2px 7px;border-radius:6px;
+  }
+  .badge.tabby{background:#1de1a3; color:#0d1a33;}
+  .badge.tamara{background:#f4a340; color:#0d1a33;}
+  .radio-circle{
+    width:20px;height:20px;border-radius:50%;
+    border:2px solid var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .radio-circle .dot{width:10px;height:10px;border-radius:50%;background:var(--btn-bg); display:none;}
+  .radio-opt.selected .dot{display:block;}
+  .question-card .btn-primary{margin-top:8px;}
+
+  /* ---------- Chat ---------- */
+  #screen-chat{overflow-y:auto; padding-bottom:90px;}
+  #screen-home{overflow-y:auto;}
+  .chat-header{
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:18px;
+  }
+  .chat-header .bot-avatar{
+    width:44px;height:44px;border-radius:50%;
+    background:var(--btn-bg);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .chat-header .bot-avatar svg{width:24px;height:24px;}
+  .chat-header .bot-name{font-size:15px; font-weight:700; color:var(--navy); font-family:'Playfair Display',serif;}
+  .chat-header .bot-status{
+    font-size:11px; color:#3fb872; font-weight:600;
+    display:flex; align-items:center; gap:5px;
+  }
+  .chat-header .bot-status::before{content:""; width:7px;height:7px;border-radius:50%;background:#3fb872;}
+  .chat-messages{
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .msg-row{display:flex;}
+  .msg-row.user{justify-content:flex-end;}
+  .msg{
+    max-width:78%;
+    padding:11px 15px;
+    border-radius:18px;
+    font-size:13px;
+    line-height:1.55;
+    font-weight:500;
+  }
+  .msg-row.bot .msg{
+    background:var(--paper); color:var(--navy);
+    border-bottom-left-radius:5px;
+    box-shadow:var(--shadow);
+  }
+  .msg-row.user .msg{
+    background:var(--btn-bg); color:#fff;
+    border-bottom-right-radius:5px;
+  }
+  .typing-row .msg{display:flex; align-items:center; gap:4px; padding:14px 16px;}
+  .typing-row .dot{width:6px;height:6px;border-radius:50%;background:var(--muted); animation:blinkDot 1.3s infinite ease-in-out both;}
+  .typing-row .dot:nth-child(2){animation-delay:.18s;}
+  .typing-row .dot:nth-child(3){animation-delay:.36s;}
+  @keyframes blinkDot{0%,80%,100%{opacity:.25; transform:scale(0.85);} 40%{opacity:1; transform:scale(1);}}
+  .chat-input-bar{
+    position:absolute;
+    bottom:18px; left:22px; right:22px;
+    display:flex; align-items:center; gap:8px;
+    background:var(--paper);
+    border:1.4px solid var(--navy);
+    border-radius:26px;
+    padding:6px 6px 6px 18px;
+    box-shadow:var(--shadow);
+  }
+  .chat-input-bar input{
+    flex:1; border:none; outline:none; background:none;
+    font-size:13px; color:var(--navy);
+  }
+  .chat-input-bar input::placeholder{color:#a9adb8; font-style:italic;}
+  .chat-send-btn{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--btn-bg); border:none;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff; cursor:pointer; flex-shrink:0;
+  }
+  .chat-send-btn svg{width:17px;height:17px;}
+  .chat-suggestions{
+    display:flex; gap:8px; overflow-x:auto; margin-bottom:16px; padding-bottom:2px;
+  }
+  .chip{
+    border:1.4px solid var(--navy);
+    color:var(--navy);
+    background:transparent;
+    border-radius:16px;
+    padding:7px 14px;
+    font-size:11.5px;
+    font-weight:600;
+    white-space:nowrap;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+
+  /* ---------- History ---------- */
+  .tabs-row{
+    display:flex; gap:8px;
+    margin-bottom:20px;
+    overflow-x:auto;
+  }
+  .tab-pill{
+    border:1.4px solid var(--navy);
+    border-radius:20px;
+    padding:8px 16px;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--navy);
+    background:transparent;
+    cursor:pointer;
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .tab-pill.active{background:var(--btn-bg); color:#fff; border-color:var(--btn-bg);}
+  .savings-card{
+    background:var(--btn-bg);
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    margin-bottom:22px;
+    position:relative;
+  }
+  .savings-card .lbl{color:#c9d3e8; font-size:11.5px; margin-bottom:6px;}
+  .savings-card .amt{color:#fff; font-size:26px; font-weight:800;}
+  .savings-card .trend{
+    position:absolute; top:16px; right:16px;
+    width:30px;height:30px;border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .section-head{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:12px;
+  }
+  .section-head h3{font-size:15px; color:var(--navy); font-weight:700;}
+  .section-head .see-all{font-size:12px; color:var(--muted); cursor:pointer;}
+  .history-row{
+    display:flex; align-items:center; gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .history-row:last-child{border-bottom:none;}
+  .history-row .h-ico{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--paper);
+    box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .history-row .h-ico svg{width:18px;height:18px;}
+  .history-row .h-mid{flex:1;}
+  .history-row .h-title{font-size:13px; font-weight:600; color:var(--navy);}
+  .history-row .h-sub{font-size:11px; color:var(--muted); margin-top:2px;}
+  .history-row .h-date{font-size:11px; color:var(--muted); white-space:nowrap;}
+  #history-empty{display:none; text-align:center; padding:30px 10px;}
+  #history-empty h4{color:var(--navy); font-size:15px; margin-bottom:6px;}
+  #history-empty p{color:var(--muted); font-size:12px;}
+
+  /* ---------- Reports ---------- */
+  .report-card{
+    background:var(--paper);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    padding:16px;
+    margin-bottom:14px;
+  }
+  .report-card h4{
+    font-family:'Playfair Display',serif;
+    color:var(--navy);
+    font-size:14.5px;
+    font-weight:700;
+    margin-bottom:12px;
+  }
+  .donut-row{display:flex; align-items:center; gap:16px;}
+  .donut-legend{flex:1; display:flex; flex-direction:column; gap:8px;}
+  .donut-legend-item{display:flex; align-items:center; justify-content:space-between; font-size:11.5px; color:var(--navy);}
+  .donut-legend-item .lg-left{display:flex; align-items:center; gap:6px;}
+  .lg-dot{width:9px;height:9px;border-radius:50%; flex-shrink:0;}
+  .report-ai-row{display:flex; gap:12px; align-items:flex-start;}
+  .report-ai-row .bot-avatar-sm{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--btn-bg); flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .report-ai-row .bot-avatar-sm svg{width:20px;height:20px;}
+  .report-ai-row p{font-size:12px; color:var(--navy); line-height:1.6; margin-bottom:10px;}
+  .report-card .btn-outline-sm{
+    border:1.4px solid var(--navy); background:transparent; color:var(--navy);
+    border-radius:16px; padding:7px 16px; font-size:11.5px; font-weight:600; cursor:pointer;
+  }
+  .merchant-row{display:flex; align-items:center; gap:10px; padding:7px 0;}
+  .merchant-row .rank{
+    width:22px;height:22px;border-radius:50%; background:var(--cream); border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center; font-size:10.5px; font-weight:700; color:var(--navy); flex-shrink:0;
+  }
+  .merchant-row .m-name{flex:1; font-size:12.5px; color:var(--navy); font-weight:600;}
+  .merchant-row .m-amt{font-size:12px; color:var(--muted);}
+  .goal-row{margin-bottom:12px;}
+  .goal-row .goal-top{display:flex; justify-content:space-between; font-size:12px; color:var(--navy); margin-bottom:5px;}
+  .goal-bar-track{width:100%; height:7px; border-radius:4px; background:var(--cream); border:1px solid var(--line); overflow:hidden;}
+  .goal-bar-fill{height:100%; border-radius:4px; background:var(--btn-bg);}
+  .achievement-row{display:flex; align-items:center; gap:10px; padding:6px 0; font-size:12px; color:var(--navy);}
+  .achievement-row .a-emoji{font-size:16px;}
+
+  /* ---------- Settings / Profile ---------- */
+  .profile-head{
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:22px;
+  }
+  .avatar{
+    width:54px;height:54px;border-radius:50%;
+    background:var(--btn-bg); color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700; font-size:18px;
+    flex-shrink:0;
+  }
+  .profile-head .names h3{font-size:15px; color:var(--navy);}
+  .profile-head .names p{font-size:11.5px; color:var(--muted); margin-top:2px;}
+  .premium-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--beige); border:1px solid var(--beige-border);
+    color:var(--navy); font-size:11px; font-weight:700;
+    padding:6px 14px; border-radius:16px;
+    margin-bottom:20px;
+  }
+  .settings-group-label{
+    font-size:10.5px; letter-spacing:1px; color:var(--muted);
+    font-weight:700; margin:16px 0 8px 4px; text-transform:uppercase;
+  }
+  .settings-row{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--paper);
+    border-radius:14px;
+    padding:13px 14px;
+    margin-bottom:8px;
+    box-shadow:0 2px 8px rgba(21,42,82,0.05);
+    cursor:pointer;
+  }
+  .settings-row .left{display:flex;align-items:center;gap:12px;}
+  .settings-row .left svg{width:19px;height:19px; color:var(--navy); flex-shrink:0;}
+  .settings-row .left .lab{font-size:13px; color:var(--navy); font-weight:500;}
+  .settings-row .left .sub{font-size:10.5px; color:var(--muted); margin-top:2px;}
+  .chev{color:var(--muted);}
+  .toggle{
+    width:38px;height:22px;border-radius:12px;
+    background:#dcdfe6;
+    position:relative;
+    flex-shrink:0;
+    transition:background .2s;
+  }
+  .toggle::after{
+    content:"";position:absolute;top:2px;left:2px;
+    width:18px;height:18px;border-radius:50%;
+    background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.3);
+    transition:left .2s;
+  }
+  .toggle.on{background:var(--btn-bg);}
+  .toggle.on::after{left:18px;}
+</style>
+</head>
+<body>
+
+<div class="device" id="device">
+
+  <div class="notch"></div>
+  <div class="status-bar">
+    <span id="status-clock">9:41</span>
+    <span class="status-icons">
+      <svg width="18" height="11" viewBox="0 0 18 11" fill="none"><rect x="0" y="6" width="3" height="5" rx="0.8" fill="currentColor"/><rect x="4.5" y="4" width="3" height="7" rx="0.8" fill="currentColor"/><rect x="9" y="2" width="3" height="9" rx="0.8" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="0.8" fill="currentColor"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 10.2a1.1 1.1 0 100-2.2 1.1 1.1 0 000 2.2z" fill="currentColor"/><path d="M4.7 6.6a4.6 4.6 0 016.6 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M2 3.8a8.6 8.6 0 0112 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.5" stroke="currentColor" stroke-width="1.1" fill="none"/><rect x="2.2" y="2.2" width="16" height="7.6" rx="1.3" fill="currentColor"/><path d="M22.5 4v4a1.6 1.6 0 000-4z" fill="currentColor"/></svg>
+    </span>
+  </div>
+  <div class="home-indicator"></div>
+
+  <!-- 1. SPLASH -->
+  <div class="screen active" id="screen-splash">
+    <div class="splash-bg" onclick="go('onboard')">
+      <div class="brand">
+        <div class="brand-mark"><span>نمـــاء</span><span class="en-n">N</span></div>
+        <div class="brand-tag">نماء يبدأ بقرار ذكي</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ONBOARD / GET STARTED -->
+  <div class="screen" id="screen-onboard">
+    <div class="brand">
+      <div class="brand-mark"><span>نمـــاء</span><span class="en-n">N</span></div>
+      <div class="brand-tag">نماء يبدأ بقرار ذكي</div>
+    </div>
+    <button class="btn-primary" data-i18n="get_started" onclick="go('langselect')">Get Started</button>
+  </div>
+
+  <!-- 2b. LANGUAGE SELECT -->
+  <div class="screen" id="screen-langselect" style="align-items:center; justify-content:center;">
+    <div class="brand" style="margin-bottom:36px;">
+      <div class="brand-mark"><span>نمـــاء</span><span class="en-n">N</span></div>
+      <div class="brand-tag">نماء يبدأ بقرار ذكي</div>
+    </div>
+    <div class="question-card" style="width:100%;">
+      <div class="question-text" data-i18n="choose_language">Choose your language</div>
+      <div class="radio-opt selected" id="lang-opt-en" onclick="selectLanguageOption('en')">
+        <span class="label-txt">English</span>
+        <span class="radio-circle"><span class="dot"></span></span>
+      </div>
+      <div class="radio-opt" id="lang-opt-ar" onclick="selectLanguageOption('ar')">
+        <span class="label-txt">العربية</span>
+        <span class="radio-circle"><span class="dot"></span></span>
+      </div>
+      <button class="btn-primary" data-i18n="name_continue" onclick="go('login')">Continue</button>
+    </div>
+  </div>
+
+  <!-- 3. LOGIN -->
+  <div class="screen" id="screen-login">
+    <div class="brand">
+      <div class="brand-mark"><span>نمـــاء</span><span class="en-n">N</span></div>
+      <div class="brand-tag">نماء يبدأ بقرار ذكي</div>
+    </div>
+    <h1 class="page-title" data-i18n="login_title">Log in</h1>
+    <input class="field" type="text" id="login-email-input" data-i18n-ph="login_email_ph" placeholder="Email / Phone Number" oninput="clearEmailFieldError()">
+    <div class="field-error" id="login-email-error" data-i18n="err_arabic_field">Please use English letters/numbers only</div>
+    <input class="field" type="password" id="login-password-input" data-i18n-ph="login_pass_ph" placeholder="Password" oninput="clearPasswordFieldError('login-password-input','login-password-error')">
+    <div class="field-error" id="login-password-error" data-i18n="err_short_password">Password must be at least 8 characters</div>
+    <div class="field-hint" data-i18n="login_hint1">• At least 8 characters</div>
+    <div class="field-hint" data-i18n="login_hint2">• Include at least one symbol</div>
+    <div class="field-hint" data-i18n="login_hint3">• Include an uppercase and a lowercase letter</div>
+    <a class="forgot" href="#" data-i18n="login_forgot">Forgot password?</a>
+    <button class="btn-primary" data-i18n="login_next" onclick="validateLogin()">Next</button>
+    <div class="signup-line"><span data-i18n="login_no_account">Don't have an account?</span> <b onclick="go('signup')" data-i18n="login_signup">Sign up</b></div>
+  </div>
+
+  <!-- 2c. SIGN UP -->
+  <div class="screen" id="screen-signup">
+    <div class="brand" style="margin:10px 0 30px 0;">
+      <div class="brand-mark"><span>نمـــاء</span><span class="en-n">N</span></div>
+      <div class="brand-tag">نماء يبدأ بقرار ذكي</div>
+    </div>
+    <h1 class="page-title" style="font-size:28px; margin-top:0;" data-i18n="signup_title">Create Account</h1>
+
+    <input class="field" type="text" id="signup-email-input" data-i18n-ph="login_email_ph" placeholder="Email / Phone Number" oninput="clearSignupEmailFieldError()">
+    <div class="field-error" id="signup-email-error" data-i18n="err_arabic_field">Please use English letters/numbers only</div>
+
+    <input class="field" type="text" id="signup-nationalid-input" data-i18n-ph="signup_nationalid_ph" placeholder="National ID / Iqama" oninput="clearFieldError('signup-nationalid-input','signup-nationalid-error',10,false)">
+    <div class="field-error" id="signup-nationalid-error" data-i18n="err_national_id">Please enter a valid 10-digit National ID / Iqama number</div>
+
+    <input class="field" type="password" id="signup-password-input" data-i18n-ph="login_pass_ph" placeholder="Password" oninput="clearPasswordFieldError('signup-password-input','signup-password-error')">
+    <div class="field-error" id="signup-password-error" data-i18n="err_short_password">Password must be at least 8 characters</div>
+
+    <input class="field" type="password" id="signup-confirm-input" data-i18n-ph="signup_confirm_ph" placeholder="Confirm Password" oninput="clearSignupConfirmError()">
+    <div class="field-error" id="signup-confirm-error" data-i18n="err_password_mismatch">Passwords do not match</div>
+
+    <div class="field-hint" data-i18n="login_hint1">• At least 8 characters</div>
+    <div class="field-hint" data-i18n="login_hint2">• Include at least one symbol</div>
+    <div class="field-hint" data-i18n="login_hint3">• Include an uppercase and a lowercase letter</div>
+
+    <label style="display:flex; align-items:flex-start; gap:8px; margin:16px 2px 4px 2px; font-size:12px; color:var(--navy); cursor:pointer;">
+      <input type="checkbox" id="signup-terms-checkbox" style="margin-top:2px;" onchange="clearFieldErrorEl(document.getElementById('signup-terms-checkbox'), document.getElementById('signup-terms-error'))">
+      <span data-i18n="signup_terms">I agree to the Terms &amp; Conditions</span>
+    </label>
+    <div class="field-error" id="signup-terms-error" data-i18n="err_terms_required">Please agree to the Terms &amp; Conditions</div>
+
+    <button class="btn-primary" style="margin-top:14px;" data-i18n="signup_create_btn" onclick="validateSignup()">Create Account</button>
+    <div class="signup-line"><span data-i18n="signup_have_account">Already have an account?</span> <b onclick="go('login')" data-i18n="signup_login_link">Log in</b></div>
+  </div>
+
+  <!-- 3b. NAME CAPTURE -->
+  <div class="screen" id="screen-name" style="align-items:center; justify-content:center;">
+    <div class="brand" style="margin-bottom:14px;">
+      <div class="brand-mark"><span>نمـــاء</span><span class="en-n">N</span></div>
+      <div class="brand-tag">نماء يبدأ بقرار ذكي</div>
+    </div>
+    <div style="font-family:'Playfair Display',serif; color:var(--navy); font-size:15px; font-weight:600; margin-bottom:36px;" data-i18n="name_welcome">Welcome to Namaa</div>
+    <div class="question-card" style="width:100%;">
+      <div class="question-text" data-i18n="name_prompt">What would you like us to call you?</div>
+      <input class="field" type="text" id="name-input" data-i18n-ph="name_ph" placeholder="Your name" style="margin-bottom:14px;" onkeydown="if(event.key==='Enter')saveUserName()">
+      <div style="display:flex; gap:10px; margin-bottom:18px;">
+        <div class="radio-opt selected" id="gender-opt-male" style="flex:1; justify-content:center; gap:8px;" onclick="selectGenderOption('male')">
+          <span class="label-txt" data-i18n="gender_male">Male</span>
+          <span class="radio-circle"><span class="dot"></span></span>
+        </div>
+        <div class="radio-opt" id="gender-opt-female" style="flex:1; justify-content:center; gap:8px;" onclick="selectGenderOption('female')">
+          <span class="label-txt" data-i18n="gender_female">Female</span>
+          <span class="radio-circle"><span class="dot"></span></span>
+        </div>
+      </div>
+      <button class="btn-primary" data-i18n="name_continue" onclick="saveUserName()">Continue</button>
+    </div>
+  </div>
+
+  <!-- 3c. LINK ALINMA BANK -->
+  <!-- 3d. ALINMA BANK LOGIN (simulated redirect) -->
+  <div class="screen" id="screen-alinmalogin" style="background:#f3ece2; align-items:center;">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('name')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <div style="width:34px;height:34px;background:#7a1f2b;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:800;">A</div>
+        <div style="font-size:9px; color:#7a1f2b; font-weight:700; margin-top:3px;">Alinma Bank</div>
+      </div>
+      <div style="width:38px;"></div>
+    </div>
+    <h1 class="page-title" style="color:#7a1f2b;" data-i18n="alinmalogin_title">Alinma Bank will contact you to complete the linking process securely</h1>
+    <div class="center-icon"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#7a1f2b" stroke-width="2.5" opacity="0.25"/><path d="M50 22v8M50 70v8M22 50h8M70 50h8" stroke="#7a1f2b" stroke-width="3" stroke-linecap="round"/><rect x="34" y="38" width="32" height="24" rx="4" fill="#7a1f2b"/><path d="M40 38v-4a10 10 0 0120 0v4" fill="none" stroke="#7a1f2b" stroke-width="3"/><circle cx="50" cy="49" r="3" fill="#fff"/><path d="M50 52v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="desc-text" data-i18n="alinmalogin_desc">Enter the 4-digit code sent to you by Alinma Bank to confirm the connection.</div>
+    <input class="field" type="text" inputmode="numeric" maxlength="4" id="alinmalogin-otp-input" style="border-color:#7a1f2b; text-align:center; font-size:24px; letter-spacing:12px; font-weight:700;" data-i18n-ph="alinmalogin_otp_ph" placeholder="••••">
+    <button class="btn-primary" style="background:#7a1f2b; box-shadow:0 8px 18px rgba(122,31,43,0.25);" data-i18n="alinmalogin_btn" onclick="alinmaBankLogin()">Confirm Linking</button>
+    <div class="secure-note" data-i18n="alinmalogin_footer">🔒 Secured by Alinma Bank</div>
+  </div>
+
+  <!-- 4. HOME -->
+  <div class="screen" id="screen-home">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('onboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div class="brand" onclick="go('onboard')">
+        <div class="brand-mark" style="font-size:20px"><span>نمـــاء</span><span class="en-n" style="font-size:20px">N</span></div>
+        <div class="brand-tag" style="font-size:8px">نماء يبدأ بقرار ذكي</div>
+      </div>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10.5" x2="20" y2="10.5"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="4" y1="19.5" x2="20" y2="19.5"/></svg></button>
+    </div>
+
+    <div class="coin-pill" onclick="enterHistory('reward')">
+      <svg class="coin-ico" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#e8c96a" stroke="#b98423" stroke-width="1.5"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="#b98423" stroke-width="0.6" opacity="0.55"/><path d="M20 3.2a16.8 16.8 0 00-11.9 28.7" fill="none" stroke="#f8e6ab" stroke-width="1" opacity="0.45" stroke-linecap="round"/><g fill="#a9781a"><rect x="19.15" y="17" width="1.7" height="9" rx="0.5"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-62 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(62 20 17)"/></g><g fill="none" stroke="#a9781a" stroke-width="1.7" stroke-linecap="round"><path d="M9 32Q13.5 21 28 20"/><path d="M31 32Q26.5 21 12 20"/></g><g stroke="#a9781a" stroke-width="1" stroke-linecap="round"><path d="M6.7 30.3L11.1 33.6"/><path d="M33.3 30.3L28.9 33.6"/></g><g fill="#a9781a"><circle cx="9" cy="32" r="1.3"/><circle cx="31" cy="32" r="1.3"/></g></svg>
+      <span id="home-coin-balance">2,450</span>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </div>
+
+    <h2 class="hello" data-i18n="home_hello">Hello Abdullah!</h2>
+    <div class="subtitle" data-i18n="home_subtitle">Ready to assist you with your smart decisions</div>
+    <div class="home-search-wrap">
+      <input class="search-field" type="text" id="home-chat-input" data-i18n-ph="home_search_ph" placeholder="Ask your financial questions..." onkeydown="if(event.key==='Enter')sendHomeChat()">
+      <button class="home-send-btn" onclick="sendHomeChat()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </div>
+    <div id="home-chat-messages"></div>
+
+    <div class="card-grid">
+      <div class="feature-card" onclick="go('advisor')">
+        <h3 data-i18n-html="card_advisor_title">AI<br>Financial Advisor</h3>
+        <p data-i18n-html="card_advisor_desc">Plan · Analyze · Decide<br>Better decisions, smarter financial choices</p>
+        <div class="art"><svg viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="46" rx="6" fill="none" stroke="#152a52" stroke-width="2"/><line x1="27" y1="46" x2="37" y2="46" stroke="#152a52" stroke-width="2" stroke-linecap="round"/><path d="M25 30l6-8 5 4 8-10" fill="none" stroke="#152a52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 16h6v6" fill="none" stroke="#152a52" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="34" width="16" height="16" rx="4" fill="#152a52"/><path d="M45 45v-6M49 45v-3M53 45v-8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="feature-card" onclick="go('contracts')">
+        <h3 data-i18n-html="card_contracts_title">Simplify Contracts<br>&amp; Banking Services</h3>
+        <p data-i18n="card_contracts_desc">Understand any complex or confusing term easily</p>
+        <div class="art"><svg viewBox="0 0 64 64"><path d="M12 50V18a4 4 0 014-4h20l10 10v26a4 4 0 01-4 4H16a4 4 0 01-4-4z" fill="#f4f1ea" stroke="#152a52" stroke-width="2"/><path d="M36 14v10h10" fill="none" stroke="#152a52" stroke-width="2"/><line x1="20" y1="34" x2="40" y2="34" stroke="#152a52" stroke-width="1.6"/><line x1="20" y1="40" x2="40" y2="40" stroke="#152a52" stroke-width="1.6"/><line x1="20" y1="46" x2="32" y2="46" stroke="#152a52" stroke-width="1.6"/></svg></div>
+      </div>
+      <div class="feature-card" onclick="go('fraud')">
+        <h3 data-i18n-html="card_fraud_title">Fraud Detection<br>Assistant</h3>
+        <p data-i18n="card_fraud_desc">Verify links, messages, and detect potential fraud attempts</p>
+        <div class="art"><svg viewBox="0 0 64 64"><path d="M32 6l20 8v16c0 15-9 24-20 28C21 54 12 45 12 30V14z" fill="#152a52"/><path d="M32 6v52c11-4 20-13 20-28V14z" fill="#c9d3e8"/><circle cx="46" cy="42" r="11" fill="#e8e8e8" stroke="#152a52" stroke-width="1.5"/><path d="M41 42l4 4 7-8" fill="none" stroke="#152a52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="feature-card" onclick="go('rewards')">
+        <h3 data-i18n-html="card_rewards_title">Rewards<br>&amp; Financial Incentives</h3>
+        <p data-i18n="card_rewards_desc">Collect Coins and redeem them for rewards, offers, and more...</p>
+        <div class="art"><svg viewBox="0 0 64 64"><rect x="10" y="26" width="44" height="28" rx="3" fill="#152a52"/><rect x="10" y="26" width="44" height="9" fill="#0d1a33"/><rect x="29" y="26" width="6" height="28" fill="#cf9f2e"/><path d="M32 26c-4-10-16-10-16-2 0 2 2 2 6 2M32 26c4-10 16-10 16-2 0 2-2 2-6 2" fill="none" stroke="#cf9f2e" stroke-width="2"/><circle cx="47" cy="16" r="8" fill="#e8c96a" stroke="#cf9f2e" stroke-width="1.5"/></svg></div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <button onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-1.7-1L15 3h-4l-.3 2.6a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.4L6.6 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 001.7 1L11 21h4l.3-2.6a7.6 7.6 0 001.7-1l2.4 1 2-3.4z"/></svg></button>
+      <button onclick="enterHistory('transaction')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l4 2"/></svg></button>
+      <button class="active" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 001 1h10a1 1 0 001-1v-9"/></svg></button>
+      <button onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4.5-6 7-6s6 2 7 6"/></svg></button>
+      <button onclick="go('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 15v-3M12 15V8M17 15v-5"/></svg></button>
+    </div>
+  </div>
+
+
+  <!-- 5. AI FINANCIAL ADVISOR -->
+  <div class="screen" id="screen-advisor">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div class="brand"><div class="brand-mark" style="font-size:20px"><span>نمـــاء</span><span class="en-n" style="font-size:20px">N</span></div><div class="brand-tag" style="font-size:8px">نماء يبدأ بقرار ذكي</div></div>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10.5" x2="20" y2="10.5"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="4" y1="19.5" x2="20" y2="19.5"/></svg></button>
+    </div>
+    <h1 class="page-title" data-i18n="advisor_title">AI Financial Advisor</h1>
+    <div class="center-icon"><svg viewBox="0 0 100 100"><rect x="30" y="6" width="34" height="66" rx="8" fill="none" stroke="#152a52" stroke-width="2.2"/><line x1="41" y1="14" x2="53" y2="14" stroke="#152a52" stroke-width="2.2" stroke-linecap="round"/><path d="M36 44l7-9 6 5 11-13" fill="none" stroke="#152a52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><line x1="36" y1="52" x2="52" y2="52" stroke="#152a52" stroke-width="1.6" opacity="0.5"/><line x1="36" y1="58" x2="46" y2="58" stroke="#152a52" stroke-width="1.6" opacity="0.5"/><rect x="60" y="50" width="24" height="24" rx="5" fill="#152a52"/><rect x="66" y="63" width="3" height="6" fill="#fff"/><rect x="70.5" y="59" width="3" height="10" fill="#fff"/><rect x="75" y="55" width="3" height="14" fill="#fff"/></svg></div>
+    <div class="question-card">
+      <div class="question-text" data-i18n="advisor_question">Do you have any incoming payments ?</div>
+      <div class="radio-opt selected" id="opt1" onclick="selectRadio('opt1','opt2')">
+        <span class="label-txt"><span data-i18n="advisor_opt1">Yes, I have incoming payments</span> <span class="badge tabby">tabby</span><span class="badge tamara">tamara</span></span>
+        <span class="radio-circle"><span class="dot"></span></span>
+      </div>
+      <div class="radio-opt" id="opt2" onclick="selectRadio('opt2','opt1')">
+        <span class="label-txt" data-i18n="advisor_opt2">No, I don't have any incoming payments</span>
+        <span class="radio-circle"><span class="dot"></span></span>
+      </div>
+      <button class="btn-primary" data-i18n="advisor_continue" onclick="advisorContinue()">continue</button>
+    </div>
+    <div class="bottom-nav">
+      <button onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-1.7-1L15 3h-4l-.3 2.6a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.4L6.6 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 001.7 1L11 21h4l.3-2.6a7.6 7.6 0 001.7-1l2.4 1 2-3.4z"/></svg></button>
+      <button onclick="enterHistory('transaction')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l4 2"/></svg></button>
+      <button onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 001 1h10a1 1 0 001-1v-9"/></svg></button>
+      <button onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4.5-6 7-6s6 2 7 6"/></svg></button>
+      <button onclick="go('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 15v-3M12 15V8M17 15v-5"/></svg></button>
+    </div>
+  </div>
+
+  <!-- 5c. LINK BNPL (Tabby / Tamara) -->
+  <div class="screen" id="screen-linkbnpl">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('advisor')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div class="brand"><div class="brand-mark" style="font-size:20px"><span>نمـــاء</span><span class="en-n" style="font-size:20px">N</span></div><div class="brand-tag" style="font-size:8px">نماء يبدأ بقرار ذكي</div></div>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10.5" x2="20" y2="10.5"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="4" y1="19.5" x2="20" y2="19.5"/></svg></button>
+    </div>
+    <h1 class="page-title" data-i18n="linkbnpl_title">Link Your Tabby / Tamara Account</h1>
+    <div class="desc-text" data-i18n="linkbnpl_desc">Connect your BNPL accounts so Namaa can track your installments and remind you before they're due.</div>
+    <div class="bank-card">
+      <span class="badge tabby" style="font-size:13px; padding:6px 12px;">tabby</span>
+      <div class="txt"><h4 data-i18n="linkbnpl_tabby_status">Not connected</h4></div>
+      <button class="pill-btn-sm" onclick="connectBnpl('tabby', this)" data-i18n="linkbnpl_connect">Connect</button>
+    </div>
+    <div class="bank-card">
+      <span class="badge tamara" style="font-size:13px; padding:6px 12px;">tamara</span>
+      <div class="txt"><h4 data-i18n="linkbnpl_tamara_status">Not connected</h4></div>
+      <button class="pill-btn-sm" onclick="connectBnpl('tamara', this)" data-i18n="linkbnpl_connect">Connect</button>
+    </div>
+    <button class="btn-primary" style="margin-top:14px;" data-i18n="linkbnpl_continue" onclick="go('home')">Continue to Home</button>
+    <div class="bottom-nav">
+      <button onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-1.7-1L15 3h-4l-.3 2.6a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.4L6.6 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 001.7 1L11 21h4l.3-2.6a7.6 7.6 0 001.7-1l2.4 1 2-3.4z"/></svg></button>
+      <button onclick="enterHistory('transaction')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l4 2"/></svg></button>
+      <button onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 001 1h10a1 1 0 001-1v-9"/></svg></button>
+      <button onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4.5-6 7-6s6 2 7 6"/></svg></button>
+      <button onclick="go('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 15v-3M12 15V8M17 15v-5"/></svg></button>
+    </div>
+  </div>
+
+  <!-- 5d. BUDGET CALCULATOR -->
+  <div class="screen" id="screen-budgetcalc">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('advisor')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div class="brand"><div class="brand-mark" style="font-size:20px"><span>نمـــاء</span><span class="en-n" style="font-size:20px">N</span></div><div class="brand-tag" style="font-size:8px">نماء يبدأ بقرار ذكي</div></div>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10.5" x2="20" y2="10.5"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="4" y1="19.5" x2="20" y2="19.5"/></svg></button>
+    </div>
+    <h1 class="page-title" data-i18n="budgetcalc_title">Let's Build Your Budget</h1>
+    <div class="desc-text" data-i18n="budgetcalc_desc">Since you don't have any BNPL installments, let's plan a simple budget around what you want.</div>
+    <input class="field" type="text" id="budgetcalc-goal-input" data-i18n-ph="budgetcalc_goal_ph" placeholder="What are you budgeting for?">
+    <input class="field" type="number" id="budgetcalc-income-input" data-i18n-ph="budgetcalc_income_ph" placeholder="Monthly income (SAR)">
+    <button class="btn-primary" data-i18n="budgetcalc_btn" onclick="calculateBudget()">Calculate</button>
+    <div class="analysis-result" id="budgetcalc-result" style="display:none;"></div>
+    <div class="bottom-nav">
+      <button onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-1.7-1L15 3h-4l-.3 2.6a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.4L6.6 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 001.7 1L11 21h4l.3-2.6a7.6 7.6 0 001.7-1l2.4 1 2-3.4z"/></svg></button>
+      <button onclick="enterHistory('transaction')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l4 2"/></svg></button>
+      <button onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 001 1h10a1 1 0 001-1v-9"/></svg></button>
+      <button onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4.5-6 7-6s6 2 7 6"/></svg></button>
+      <button onclick="go('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 15v-3M12 15V8M17 15v-5"/></svg></button>
+    </div>
+  </div>
+
+  <!-- 5b. CHAT -->
+  <div class="screen" id="screen-chat">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div class="brand"><div class="brand-mark" style="font-size:20px"><span>نمـــاء</span><span class="en-n" style="font-size:20px">N</span></div><div class="brand-tag" style="font-size:8px">نماء يبدأ بقرار ذكي</div></div>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10.5" x2="20" y2="10.5"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="4" y1="19.5" x2="20" y2="19.5"/></svg></button>
+    </div>
+
+    <div class="chat-header">
+      <div class="bot-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M8 8h8a2 2 0 012 2v7a2 2 0 01-2 2H8a2 2 0 01-2-2v-7a2 2 0 012-2z"/><circle cx="9" cy="13" r="1" fill="#fff" stroke="none"/><circle cx="15" cy="13" r="1" fill="#fff" stroke="none"/><path d="M4 12h1M19 12h1"/></svg></div>
+      <div>
+        <div class="bot-name" data-i18n="advisor_title">AI Financial Advisor</div>
+        <div class="bot-status" data-i18n="chat_online">Online · Ready to help</div>
+      </div>
+    </div>
+
+    <div class="chat-suggestions">
+      <button class="chip" onclick="sendSuggested(this)" data-i18n="chip1">How can I save more this month?</button>
+      <button class="chip" onclick="sendSuggested(this)" data-i18n="chip2">Should I pay off Tamara early?</button>
+      <button class="chip" onclick="sendSuggested(this)" data-i18n="chip3">Help me set a budget</button>
+      <button class="chip" onclick="sendSuggested(this)" data-i18n="chip4">Should I buy a car?</button>
+      <button class="chip" onclick="sendSuggested(this)" data-i18n="chip5">Loan or lease, which is better?</button>
+      <button class="chip" onclick="sendSuggested(this)" data-i18n="chip6">I want to buy a PS5 for 2200 SAR</button>
+      <button class="chip" onclick="sendSuggested(this)" data-i18n="chip7">What do you think of my savings this month?</button>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg-row bot">
+        <div class="msg" data-i18n="chat_welcome">Hello Abdullah! I've reviewed your account — you have SAR 24,860 in total savings and a healthy weekly budget streak. What would you like to plan today?</div>
+      </div>
+    </div>
+
+    <div class="chat-input-bar">
+      <input type="text" id="chat-input" data-i18n-ph="chat_input_ph" placeholder="Type your question..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="chat-send-btn" onclick="sendChat()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 6. FRAUD DETECTION -->
+  <div class="screen" id="screen-fraud">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div class="brand"><div class="brand-mark" style="font-size:20px"><span>نمـــاء</span><span class="en-n" style="font-size:20px">N</span></div><div class="brand-tag" style="font-size:8px">نماء يبدأ بقرار ذكي</div></div>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10.5" x2="20" y2="10.5"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="4" y1="19.5" x2="20" y2="19.5"/></svg></button>
+    </div>
+    <h1 class="page-title" data-i18n="fraud_title">Fraud Detection Assistant</h1>
+    <div class="center-icon"><svg viewBox="0 0 100 100"><path d="M50 8l28 11v22c0 21-13 33-28 39-15-6-28-18-28-39V19z" fill="#1c2a45"/><path d="M50 8v70c15-6 28-18 28-39V19z" fill="#7d92b8"/><path d="M50 12l24 9.5v19c0 18-11 28.5-24 33.5V12z" fill="#0d1a33" opacity="0.3"/><circle cx="68" cy="64" r="17" fill="#dcdcdc" stroke="#9aa2ad" stroke-width="1.5"/><path d="M60 64l6 6 11-12" fill="none" stroke="#152a52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="desc-text" data-i18n="fraud_desc">Verify links and messages and detect potential fraud attempts</div>
+    <input type="file" id="fraud-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="handleFileSelect(event,'fraud')">
+    <div class="upload-card" id="fraud-upload-card" onclick="document.getElementById('fraud-file-input').click()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 01-1-7.9A5 5 0 0115.9 8 4.5 4.5 0 0117 17"/><path d="M12 11v9M9 14l3-3 3 3"/></svg>
+      <p data-i18n-html="upload_text">Upload a file or image<br>PDF, JPG, PNG</p>
+      <div class="file-name" id="fraud-file-name"></div>
+    </div>
+    <div class="link-field-wrap">
+      <input id="fraud-link-input" data-i18n-ph="link_ph" placeholder="Enter a link here...">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#152a52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6"/><path d="M11 6.5l1-1a3.5 3.5 0 015 5l-1 1"/><path d="M13 17.5l-1 1a3.5 3.5 0 01-5-5l1-1"/></svg>
+    </div>
+    <button class="btn-primary" id="fraud-check-btn" data-i18n="check_now" onclick="checkFraud()">Check Now</button>
+    <div class="analysis-result" id="fraud-result" style="display:none;"></div>
+    <div class="bottom-nav">
+      <button onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-1.7-1L15 3h-4l-.3 2.6a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.4L6.6 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 001.7 1L11 21h4l.3-2.6a7.6 7.6 0 001.7-1l2.4 1 2-3.4z"/></svg></button>
+      <button onclick="enterHistory('transaction')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l4 2"/></svg></button>
+      <button onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 001 1h10a1 1 0 001-1v-9"/></svg></button>
+      <button onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4.5-6 7-6s6 2 7 6"/></svg></button>
+      <button onclick="go('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 15v-3M12 15V8M17 15v-5"/></svg></button>
+    </div>
+  </div>
+
+  <!-- 6b. SIMPLIFY CONTRACTS -->
+  <div class="screen" id="screen-contracts">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div class="brand"><div class="brand-mark" style="font-size:20px"><span>نمـــاء</span><span class="en-n" style="font-size:20px">N</span></div><div class="brand-tag" style="font-size:8px">نماء يبدأ بقرار ذكي</div></div>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10.5" x2="20" y2="10.5"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="4" y1="19.5" x2="20" y2="19.5"/></svg></button>
+    </div>
+    <h1 class="page-title" data-i18n-html="contracts_title">Simplify Contracts<br>&amp; Banking Services</h1>
+    <div class="center-icon"><svg viewBox="0 0 120 100"><rect x="8" y="30" width="14" height="60" fill="#c9c9c9"/><rect x="98" y="30" width="14" height="60" fill="#c9c9c9"/><polygon points="8,30 60,10 112,30" fill="#d8d8d8"/><rect x="24" y="40" width="72" height="50" fill="#e6e6e6"/><rect x="34" y="48" width="8" height="42" fill="#c9c9c9"/><rect x="54" y="48" width="8" height="42" fill="#c9c9c9"/><rect x="74" y="48" width="8" height="42" fill="#c9c9c9"/><g transform="translate(42,28)"><path d="M0 34 L0 4 Q0 0 4 0 L22 0 L34 12 L34 34 Q34 38 30 38 L4 38 Q0 38 0 34Z" fill="#fbfbfb" stroke="#d0d0d0" stroke-width="1"/><path d="M22 0v10a2 2 0 002 2h10" fill="none" stroke="#d0d0d0" stroke-width="1"/><circle cx="17" cy="20" r="9" fill="#152a52"/><path d="M12.5 20l3 3 6-7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+    <div class="desc-text" data-i18n="contracts_desc">Upload any contract or banking document, and I will simplify it for you in clear language!</div>
+    <input type="file" id="contracts-file-input" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="handleFileSelect(event,'contracts')">
+    <div class="upload-card" id="contracts-upload-card" onclick="document.getElementById('contracts-file-input').click()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 01-1-7.9A5 5 0 0115.9 8 4.5 4.5 0 0117 17"/><path d="M12 11v9M9 14l3-3 3 3"/></svg>
+      <p data-i18n-html="upload_text">Upload a file or image<br>PDF, JPG, PNG</p>
+      <div class="file-name" id="contracts-file-name"></div>
+    </div>
+    <button class="btn-primary" id="contracts-analyze-btn" data-i18n="analyze_doc" onclick="analyzeContract()">Analyze Document</button>
+    <div class="secure-note" data-i18n="secure_note">Your files are 100% secure and will not be shared with anyone</div>
+    <div class="analysis-result" id="contracts-result" style="display:none;"></div>
+    <div class="bottom-nav">
+      <button onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-1.7-1L15 3h-4l-.3 2.6a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.4L6.6 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 001.7 1L11 21h4l.3-2.6a7.6 7.6 0 001.7-1l2.4 1 2-3.4z"/></svg></button>
+      <button onclick="enterHistory('transaction')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l4 2"/></svg></button>
+      <button onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 001 1h10a1 1 0 001-1v-9"/></svg></button>
+      <button onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4.5-6 7-6s6 2 7 6"/></svg></button>
+      <button onclick="go('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 15v-3M12 15V8M17 15v-5"/></svg></button>
+    </div>
+  </div>
+
+  <!-- 6c. REWARDS -->
+  <div class="screen" id="screen-rewards">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div class="brand"><div class="brand-mark" style="font-size:20px"><span>نمـــاء</span><span class="en-n" style="font-size:20px">N</span></div><div class="brand-tag" style="font-size:8px">نماء يبدأ بقرار ذكي</div></div>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10.5" x2="20" y2="10.5"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="4" y1="19.5" x2="20" y2="19.5"/></svg></button>
+    </div>
+    <h1 class="page-title" data-i18n-html="rewards_title">Rewards &amp;<br>Financial Incentives</h1>
+
+    <div class="balance-card">
+      <div class="balance-left">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#e8c96a" stroke="#b98423" stroke-width="1.5"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="#b98423" stroke-width="0.6" opacity="0.55"/><path d="M20 3.2a16.8 16.8 0 00-11.9 28.7" fill="none" stroke="#f8e6ab" stroke-width="1" opacity="0.45" stroke-linecap="round"/><g fill="#a9781a"><rect x="19.15" y="17" width="1.7" height="9" rx="0.5"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-62 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(62 20 17)"/></g><g fill="none" stroke="#a9781a" stroke-width="1.7" stroke-linecap="round"><path d="M9 32Q13.5 21 28 20"/><path d="M31 32Q26.5 21 12 20"/></g><g stroke="#a9781a" stroke-width="1" stroke-linecap="round"><path d="M6.7 30.3L11.1 33.6"/><path d="M33.3 30.3L28.9 33.6"/></g><g fill="#a9781a"><circle cx="9" cy="32" r="1.3"/><circle cx="31" cy="32" r="1.3"/></g></svg>
+        <div>
+          <div class="balance-num" id="rewards-balance-num">2,450</div>
+          <div class="balance-sub" data-i18n="coins_label">Coins</div>
+        </div>
+      </div>
+      <div class="balance-right">
+        <div class="lbl" data-i18n="coin_balance_label">Your Coin Balance</div>
+        <button class="pill-btn-sm" onclick="enterHistory('reward')" data-i18n="coin_history">Coin History ›</button>
+      </div>
+    </div>
+
+    <div class="bank-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M9 10v9M15 10v9M19 10v9"/><path d="M3 21h18"/><path d="M3 10h18"/></svg>
+      <div class="txt">
+        <h4 data-i18n="bank_connected_title">Connected to Alinma Bank</h4>
+        <p data-i18n="bank_connected_sub">Rewards linked to your Alinma account</p>
+      </div>
+      <div class="bank-logo">A</div>
+    </div>
+
+    <div class="tasks-card">
+      <h3 data-i18n="todays_tasks">Today's Tasks</h3>
+      <div class="task-row" onclick="completeTask(this,20)">
+        <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#152a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16" cy="14" r="1"/></svg></span>
+        <span class="t-name" data-i18n="task1">Save SAR 100 in your Alinma Bank account</span>
+        <span class="t-pts">+20 <svg viewBox="0 0 40 40" width="16" height="16"><circle cx="20" cy="20" r="18" fill="#e8c96a" stroke="#b98423" stroke-width="1.5"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="#b98423" stroke-width="0.6" opacity="0.55"/><path d="M20 3.2a16.8 16.8 0 00-11.9 28.7" fill="none" stroke="#f8e6ab" stroke-width="1" opacity="0.45" stroke-linecap="round"/><g fill="#a9781a"><rect x="19.15" y="17" width="1.7" height="9" rx="0.5"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-62 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(62 20 17)"/></g><g fill="none" stroke="#a9781a" stroke-width="1.7" stroke-linecap="round"><path d="M9 32Q13.5 21 28 20"/><path d="M31 32Q26.5 21 12 20"/></g><g stroke="#a9781a" stroke-width="1" stroke-linecap="round"><path d="M6.7 30.3L11.1 33.6"/><path d="M33.3 30.3L28.9 33.6"/></g><g fill="#a9781a"><circle cx="9" cy="32" r="1.3"/><circle cx="31" cy="32" r="1.3"/></g></svg></span>
+      </div>
+      <div class="task-row" onclick="completeTask(this,15)">
+        <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#152a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20V13"/><path d="M2 20h20"/></svg></span>
+        <span class="t-name" data-i18n="task2">Stay Within Your Weekly Budget</span>
+        <span class="t-pts">+15 <svg viewBox="0 0 40 40" width="16" height="16"><circle cx="20" cy="20" r="18" fill="#e8c96a" stroke="#b98423" stroke-width="1.5"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="#b98423" stroke-width="0.6" opacity="0.55"/><path d="M20 3.2a16.8 16.8 0 00-11.9 28.7" fill="none" stroke="#f8e6ab" stroke-width="1" opacity="0.45" stroke-linecap="round"/><g fill="#a9781a"><rect x="19.15" y="17" width="1.7" height="9" rx="0.5"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-62 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(62 20 17)"/></g><g fill="none" stroke="#a9781a" stroke-width="1.7" stroke-linecap="round"><path d="M9 32Q13.5 21 28 20"/><path d="M31 32Q26.5 21 12 20"/></g><g stroke="#a9781a" stroke-width="1" stroke-linecap="round"><path d="M6.7 30.3L11.1 33.6"/><path d="M33.3 30.3L28.9 33.6"/></g><g fill="#a9781a"><circle cx="9" cy="32" r="1.3"/><circle cx="31" cy="32" r="1.3"/></g></svg></span>
+      </div>
+      <div class="task-row" onclick="completeTask(this,30)">
+        <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#152a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+        <span class="t-name" data-i18n="task3">Pay Your Tamara Installment Early</span>
+        <span class="t-pts">+30 <svg viewBox="0 0 40 40" width="16" height="16"><circle cx="20" cy="20" r="18" fill="#e8c96a" stroke="#b98423" stroke-width="1.5"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="#b98423" stroke-width="0.6" opacity="0.55"/><path d="M20 3.2a16.8 16.8 0 00-11.9 28.7" fill="none" stroke="#f8e6ab" stroke-width="1" opacity="0.45" stroke-linecap="round"/><g fill="#a9781a"><rect x="19.15" y="17" width="1.7" height="9" rx="0.5"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-62 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(62 20 17)"/></g><g fill="none" stroke="#a9781a" stroke-width="1.7" stroke-linecap="round"><path d="M9 32Q13.5 21 28 20"/><path d="M31 32Q26.5 21 12 20"/></g><g stroke="#a9781a" stroke-width="1" stroke-linecap="round"><path d="M6.7 30.3L11.1 33.6"/><path d="M33.3 30.3L28.9 33.6"/></g><g fill="#a9781a"><circle cx="9" cy="32" r="1.3"/><circle cx="31" cy="32" r="1.3"/></g></svg></span>
+      </div>
+      <div class="task-row" data-goal="true" onclick="completeTask(this,25)">
+        <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#152a52" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="#152a52"/></svg></span>
+        <span class="t-name" data-i18n="task4">Activate a Savings Goal</span>
+        <span class="t-pts">+25 <svg viewBox="0 0 40 40" width="16" height="16"><circle cx="20" cy="20" r="18" fill="#e8c96a" stroke="#b98423" stroke-width="1.5"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="#b98423" stroke-width="0.6" opacity="0.55"/><path d="M20 3.2a16.8 16.8 0 00-11.9 28.7" fill="none" stroke="#f8e6ab" stroke-width="1" opacity="0.45" stroke-linecap="round"/><g fill="#a9781a"><rect x="19.15" y="17" width="1.7" height="9" rx="0.5"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-62 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(62 20 17)"/></g><g fill="none" stroke="#a9781a" stroke-width="1.7" stroke-linecap="round"><path d="M9 32Q13.5 21 28 20"/><path d="M31 32Q26.5 21 12 20"/></g><g stroke="#a9781a" stroke-width="1" stroke-linecap="round"><path d="M6.7 30.3L11.1 33.6"/><path d="M33.3 30.3L28.9 33.6"/></g><g fill="#a9781a"><circle cx="9" cy="32" r="1.3"/><circle cx="31" cy="32" r="1.3"/></g></svg></span>
+      </div>
+    </div>
+
+    <div class="tasks-card">
+      <h3 data-i18n="weekly_challenges">Weekly Challenges</h3>
+      <div class="task-row" onclick="completeTask(this,100)">
+        <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#152a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6a5 5 0 01-5 5H9a5 5 0 01-5-5V8z"/><path d="M17 9h1.5a2.5 2.5 0 010 5H17"/><line x1="3" y1="3" x2="21" y2="21" stroke="#c23327"/></svg></span>
+        <span class="t-name" data-i18n="challenge1">No outside coffee for 5 days</span>
+        <span class="t-pts">+100 <svg viewBox="0 0 40 40" width="16" height="16"><circle cx="20" cy="20" r="18" fill="#e8c96a" stroke="#b98423" stroke-width="1.5"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="#b98423" stroke-width="0.6" opacity="0.55"/><path d="M20 3.2a16.8 16.8 0 00-11.9 28.7" fill="none" stroke="#f8e6ab" stroke-width="1" opacity="0.45" stroke-linecap="round"/><g fill="#a9781a"><rect x="19.15" y="17" width="1.7" height="9" rx="0.5"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-62 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(62 20 17)"/></g><g fill="none" stroke="#a9781a" stroke-width="1.7" stroke-linecap="round"><path d="M9 32Q13.5 21 28 20"/><path d="M31 32Q26.5 21 12 20"/></g><g stroke="#a9781a" stroke-width="1" stroke-linecap="round"><path d="M6.7 30.3L11.1 33.6"/><path d="M33.3 30.3L28.9 33.6"/></g><g fill="#a9781a"><circle cx="9" cy="32" r="1.3"/><circle cx="31" cy="32" r="1.3"/></g></svg></span>
+      </div>
+      <div class="task-row" onclick="completeTask(this,150)">
+        <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#152a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="14" height="11" rx="1.5"/><path d="M17 11h3l1 3v4h-4"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/><line x1="2" y1="2" x2="22" y2="22" stroke="#c23327"/></svg></span>
+        <span class="t-name" data-i18n="challenge2">No food delivery for a full week</span>
+        <span class="t-pts">+150 <svg viewBox="0 0 40 40" width="16" height="16"><circle cx="20" cy="20" r="18" fill="#e8c96a" stroke="#b98423" stroke-width="1.5"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="#b98423" stroke-width="0.6" opacity="0.55"/><path d="M20 3.2a16.8 16.8 0 00-11.9 28.7" fill="none" stroke="#f8e6ab" stroke-width="1" opacity="0.45" stroke-linecap="round"/><g fill="#a9781a"><rect x="19.15" y="17" width="1.7" height="9" rx="0.5"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-62 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(62 20 17)"/></g><g fill="none" stroke="#a9781a" stroke-width="1.7" stroke-linecap="round"><path d="M9 32Q13.5 21 28 20"/><path d="M31 32Q26.5 21 12 20"/></g><g stroke="#a9781a" stroke-width="1" stroke-linecap="round"><path d="M6.7 30.3L11.1 33.6"/><path d="M33.3 30.3L28.9 33.6"/></g><g fill="#a9781a"><circle cx="9" cy="32" r="1.3"/><circle cx="31" cy="32" r="1.3"/></g></svg></span>
+      </div>
+      <div class="task-row" onclick="completeTask(this,80)">
+        <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#152a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><line x1="6" y1="18" x2="18" y2="6"/></svg></span>
+        <span class="t-name" data-i18n="challenge3">Save 5% of every purchase this week</span>
+        <span class="t-pts">+80 <svg viewBox="0 0 40 40" width="16" height="16"><circle cx="20" cy="20" r="18" fill="#e8c96a" stroke="#b98423" stroke-width="1.5"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="#b98423" stroke-width="0.6" opacity="0.55"/><path d="M20 3.2a16.8 16.8 0 00-11.9 28.7" fill="none" stroke="#f8e6ab" stroke-width="1" opacity="0.45" stroke-linecap="round"/><g fill="#a9781a"><rect x="19.15" y="17" width="1.7" height="9" rx="0.5"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-62 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(62 20 17)"/></g><g fill="none" stroke="#a9781a" stroke-width="1.7" stroke-linecap="round"><path d="M9 32Q13.5 21 28 20"/><path d="M31 32Q26.5 21 12 20"/></g><g stroke="#a9781a" stroke-width="1" stroke-linecap="round"><path d="M6.7 30.3L11.1 33.6"/><path d="M33.3 30.3L28.9 33.6"/></g><g fill="#a9781a"><circle cx="9" cy="32" r="1.3"/><circle cx="31" cy="32" r="1.3"/></g></svg></span>
+      </div>
+      <div class="task-row" onclick="completeTask(this,120)">
+        <span class="t-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#152a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 4-2 5-2 9a4 4 0 108 0c0-2-1-3-1-3s2 1 2 5a7 7 0 11-14 0c0-6 5-7 7-11z"/></svg></span>
+        <span class="t-name" data-i18n="challenge4">Log an expense every day for 7 days</span>
+        <span class="t-pts">+120 <svg viewBox="0 0 40 40" width="16" height="16"><circle cx="20" cy="20" r="18" fill="#e8c96a" stroke="#b98423" stroke-width="1.5"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="#b98423" stroke-width="0.6" opacity="0.55"/><path d="M20 3.2a16.8 16.8 0 00-11.9 28.7" fill="none" stroke="#f8e6ab" stroke-width="1" opacity="0.45" stroke-linecap="round"/><g fill="#a9781a"><rect x="19.15" y="17" width="1.7" height="9" rx="0.5"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-62 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(62 20 17)"/></g><g fill="none" stroke="#a9781a" stroke-width="1.7" stroke-linecap="round"><path d="M9 32Q13.5 21 28 20"/><path d="M31 32Q26.5 21 12 20"/></g><g stroke="#a9781a" stroke-width="1" stroke-linecap="round"><path d="M6.7 30.3L11.1 33.6"/><path d="M33.3 30.3L28.9 33.6"/></g><g fill="#a9781a"><circle cx="9" cy="32" r="1.3"/><circle cx="31" cy="32" r="1.3"/></g></svg></span>
+      </div>
+    </div>
+
+    <button class="btn-primary" data-i18n="redeem_rewards" onclick="redeemRewards()">Redeem Rewards</button>
+
+    <div class="bottom-nav">
+      <button onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-1.7-1L15 3h-4l-.3 2.6a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.4L6.6 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 001.7 1L11 21h4l.3-2.6a7.6 7.6 0 001.7-1l2.4 1 2-3.4z"/></svg></button>
+      <button onclick="enterHistory('transaction')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l4 2"/></svg></button>
+      <button onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 001 1h10a1 1 0 001-1v-9"/></svg></button>
+      <button onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4.5-6 7-6s6 2 7 6"/></svg></button>
+      <button onclick="go('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 15v-3M12 15V8M17 15v-5"/></svg></button>
+    </div>
+  </div>
+
+  <!-- 7. HISTORY -->
+  <div class="screen" id="screen-history">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div class="brand"><div class="brand-mark" style="font-size:20px"><span>نمـــاء</span><span class="en-n" style="font-size:20px">N</span></div><div class="brand-tag" style="font-size:8px">نماء يبدأ بقرار ذكي</div></div>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10.5" x2="20" y2="10.5"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="4" y1="19.5" x2="20" y2="19.5"/></svg></button>
+    </div>
+    <h1 class="page-title" style="font-size:22px; text-align:left;" data-i18n="history_title">Financial History</h1>
+
+    <div class="tabs-row">
+      <button class="tab-pill active" data-tab="all" onclick="filterHistory('all', this)" data-i18n="tab_all">All</button>
+      <button class="tab-pill" data-tab="transaction" onclick="filterHistory('transaction', this)" data-i18n="tab_transactions">Transactions</button>
+      <button class="tab-pill" data-tab="reward" onclick="filterHistory('reward', this)" data-i18n="tab_rewards">Rewards</button>
+    </div>
+
+    <div class="savings-card">
+      <div class="lbl" data-i18n="total_savings">Total Savings</div>
+      <div class="amt">SAR 24,860</div>
+      <div class="trend"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg></div>
+    </div>
+
+    <div class="section-head">
+      <h3 data-i18n="this_week">This Week</h3>
+      <span class="see-all" data-i18n="see_all">See All</span>
+    </div>
+
+    <div id="history-list">
+      <div class="history-row" data-cat="transaction">
+        <div class="h-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#152a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M9 10v9M15 10v9M19 10v9"/><path d="M3 21h18"/><path d="M3 10h18"/></svg></div>
+        <div class="h-mid">
+          <div class="h-title" data-i18n="h1_title">Alinma Bank Auto-Save</div>
+          <div class="h-sub" data-i18n="h1_sub">Weekly transfer completed</div>
+        </div>
+        <div class="h-date" data-i18n="h1_date">Today</div>
+      </div>
+      <div class="history-row" data-cat="reward">
+        <div class="h-ico"><svg viewBox="0 0 40 40" width="18" height="18"><circle cx="20" cy="20" r="18" fill="#e8c96a" stroke="#b98423" stroke-width="1.5"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="#b98423" stroke-width="0.6" opacity="0.55"/><path d="M20 3.2a16.8 16.8 0 00-11.9 28.7" fill="none" stroke="#f8e6ab" stroke-width="1" opacity="0.45" stroke-linecap="round"/><g fill="#a9781a"><rect x="19.15" y="17" width="1.7" height="9" rx="0.5"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-62 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(62 20 17)"/></g><g fill="none" stroke="#a9781a" stroke-width="1.7" stroke-linecap="round"><path d="M9 32Q13.5 21 28 20"/><path d="M31 32Q26.5 21 12 20"/></g><g stroke="#a9781a" stroke-width="1" stroke-linecap="round"><path d="M6.7 30.3L11.1 33.6"/><path d="M33.3 30.3L28.9 33.6"/></g><g fill="#a9781a"><circle cx="9" cy="32" r="1.3"/><circle cx="31" cy="32" r="1.3"/></g></svg></div>
+        <div class="h-mid">
+          <div class="h-title" data-i18n="h2_title">Task Reward: Weekly Budget</div>
+          <div class="h-sub" data-i18n="h2_sub">+15 coins credited</div>
+        </div>
+        <div class="h-date" data-i18n="h1_date">Today</div>
+      </div>
+      <div class="history-row" data-cat="transaction">
+        <div class="h-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#152a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <div class="h-mid">
+          <div class="h-title" data-i18n="h3_title">Tamara Installment Paid</div>
+          <div class="h-sub" data-i18n="h3_sub">Early payment</div>
+        </div>
+        <div class="h-date" data-i18n="h2_date">Yesterday</div>
+      </div>
+      <div class="history-row" data-cat="reward">
+        <div class="h-ico"><svg viewBox="0 0 40 40" width="18" height="18"><circle cx="20" cy="20" r="18" fill="#e8c96a" stroke="#b98423" stroke-width="1.5"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="#b98423" stroke-width="0.6" opacity="0.55"/><path d="M20 3.2a16.8 16.8 0 00-11.9 28.7" fill="none" stroke="#f8e6ab" stroke-width="1" opacity="0.45" stroke-linecap="round"/><g fill="#a9781a"><rect x="19.15" y="17" width="1.7" height="9" rx="0.5"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-62 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(-20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(20 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(41 20 17)"/><path d="M20 17Q17.3 10 20 3.5Q22.7 10 20 17Z" transform="rotate(62 20 17)"/></g><g fill="none" stroke="#a9781a" stroke-width="1.7" stroke-linecap="round"><path d="M9 32Q13.5 21 28 20"/><path d="M31 32Q26.5 21 12 20"/></g><g stroke="#a9781a" stroke-width="1" stroke-linecap="round"><path d="M6.7 30.3L11.1 33.6"/><path d="M33.3 30.3L28.9 33.6"/></g><g fill="#a9781a"><circle cx="9" cy="32" r="1.3"/><circle cx="31" cy="32" r="1.3"/></g></svg></div>
+        <div class="h-mid">
+          <div class="h-title" data-i18n="h4_title">Task Reward: Early Payment</div>
+          <div class="h-sub" data-i18n="h4_sub">+30 coins credited</div>
+        </div>
+        <div class="h-date" data-i18n="h2_date">Yesterday</div>
+      </div>
+      <div class="history-row" data-cat="transaction">
+        <div class="h-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#152a52" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16" cy="14" r="1"/></svg></div>
+        <div class="h-mid">
+          <div class="h-title" data-i18n="h5_title">Panda Hypermarket</div>
+          <div class="h-sub" data-i18n="h5_sub">Card payment · SAR 186</div>
+        </div>
+        <div class="h-date" data-i18n="h3_date">2 days ago</div>
+      </div>
+    </div>
+
+    <div id="history-empty">
+      <h4 data-i18n="no_activity">No activity found</h4>
+      <p data-i18n="no_activity_sub">Your financial activities will appear here.</p>
+    </div>
+
+    <div class="bottom-nav">
+      <button onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-1.7-1L15 3h-4l-.3 2.6a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.4L6.6 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 001.7 1L11 21h4l.3-2.6a7.6 7.6 0 001.7-1l2.4 1 2-3.4z"/></svg></button>
+      <button class="active" onclick="enterHistory('transaction')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l4 2"/></svg></button>
+      <button onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 001 1h10a1 1 0 001-1v-9"/></svg></button>
+      <button onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4.5-6 7-6s6 2 7 6"/></svg></button>
+      <button onclick="go('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 15v-3M12 15V8M17 15v-5"/></svg></button>
+    </div>
+  </div>
+
+  <!-- 7b. REPORTS -->
+  <div class="screen" id="screen-reports">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div class="brand"><div class="brand-mark" style="font-size:20px"><span>نمـــاء</span><span class="en-n" style="font-size:20px">N</span></div><div class="brand-tag" style="font-size:8px">نماء يبدأ بقرار ذكي</div></div>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10.5" x2="20" y2="10.5"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="4" y1="19.5" x2="20" y2="19.5"/></svg></button>
+    </div>
+    <h1 class="page-title" style="font-size:22px; text-align:left;" data-i18n="reports_title">Reports</h1>
+
+    <div class="tabs-row">
+      <button class="tab-pill active" data-i18n="period_week">This Week</button>
+      <button class="tab-pill" data-i18n="period_month">This Month</button>
+      <button class="tab-pill" data-i18n="period_3months">3 Months</button>
+      <button class="tab-pill" data-i18n="period_year">Year</button>
+    </div>
+
+    <!-- Financial summary donut -->
+    <div class="report-card">
+      <h4 data-i18n="financial_summary">Financial Summary</h4>
+      <div class="donut-row">
+        <svg width="90" height="90" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="var(--line)" stroke-width="12"/>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#3b6fd6" stroke-width="12" stroke-dasharray="141.37 141.37" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#e0554a" stroke-width="12" stroke-dasharray="99.53 183.21" stroke-dashoffset="-141.37" transform="rotate(-90 50 50)"/>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#2fa768" stroke-width="12" stroke-dasharray="41.84 240.9" stroke-dashoffset="-240.9" transform="rotate(-90 50 50)"/>
+        </svg>
+        <div class="donut-legend">
+          <div class="donut-legend-item"><span class="lg-left"><span class="lg-dot" style="background:#3b6fd6;"></span><span data-i18n="lbl_income">Income</span></span><b>12,400</b></div>
+          <div class="donut-legend-item"><span class="lg-left"><span class="lg-dot" style="background:#e0554a;"></span><span data-i18n="lbl_expense">Expense</span></span><b>8,730</b></div>
+          <div class="donut-legend-item"><span class="lg-left"><span class="lg-dot" style="background:#2fa768;"></span><span data-i18n="lbl_savings">Savings</span></span><b>3,670</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Namaa report -->
+    <div class="report-card">
+      <h4 data-i18n="ai_report_title">Namaa Smart Report</h4>
+      <div class="report-ai-row">
+        <div class="bot-avatar-sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M8 8h8a2 2 0 012 2v7a2 2 0 01-2 2H8a2 2 0 01-2-2v-7a2 2 0 012-2z"/><circle cx="9" cy="13" r="1" fill="#fff" stroke="none"/><circle cx="15" cy="13" r="1" fill="#fff" stroke="none"/></svg></div>
+        <p data-i18n="ai_report_text">You spent 12% less compared to last month, and stuck to 91% of your budget.</p>
+      </div>
+      <button class="btn-outline-sm" onclick="go('chat')" data-i18n="view_details">View Details</button>
+    </div>
+
+    <!-- Spending analysis donut -->
+    <div class="report-card">
+      <h4 data-i18n="spending_analysis">Spending Analysis</h4>
+      <div class="donut-row">
+        <svg width="90" height="90" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#3b6fd6" stroke-width="12" stroke-dasharray="98.96 183.78" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#e0554a" stroke-width="12" stroke-dasharray="62.2 220.54" stroke-dashoffset="-98.96" transform="rotate(-90 50 50)"/>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#f2b134" stroke-width="12" stroke-dasharray="42.41 240.33" stroke-dashoffset="-161.16" transform="rotate(-90 50 50)"/>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#2fa768" stroke-width="12" stroke-dasharray="50.89 231.85" stroke-dashoffset="-203.57" transform="rotate(-90 50 50)"/>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#8a5ac9" stroke-width="12" stroke-dasharray="28.27 254.47" stroke-dashoffset="-254.46" transform="rotate(-90 50 50)"/>
+        </svg>
+        <div class="donut-legend">
+          <div class="donut-legend-item"><span class="lg-left"><span class="lg-dot" style="background:#3b6fd6;"></span><span data-i18n="cat_restaurants">Restaurants</span></span><b>35%</b></div>
+          <div class="donut-legend-item"><span class="lg-left"><span class="lg-dot" style="background:#e0554a;"></span><span data-i18n="cat_shopping">Shopping</span></span><b>22%</b></div>
+          <div class="donut-legend-item"><span class="lg-left"><span class="lg-dot" style="background:#f2b134;"></span><span data-i18n="cat_bills">Bills</span></span><b>15%</b></div>
+          <div class="donut-legend-item"><span class="lg-left"><span class="lg-dot" style="background:#2fa768;"></span><span data-i18n="cat_transport">Transport</span></span><b>18%</b></div>
+          <div class="donut-legend-item"><span class="lg-left"><span class="lg-dot" style="background:#8a5ac9;"></span><span data-i18n="cat_entertainment">Entertainment</span></span><b>10%</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Income/expense trend line chart -->
+    <div class="report-card">
+      <h4 data-i18n="income_expense_trend">Income & Expense Trend</h4>
+      <svg width="100%" height="110" viewBox="0 0 300 110" preserveAspectRatio="none">
+        <polyline points="10,70 60,55 110,45 160,35 210,25 260,10" fill="none" stroke="#2fa768" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="10,80 60,75 110,80 160,60 210,55 260,45" fill="none" stroke="#3b6fd6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div style="display:flex; gap:16px; margin-top:6px;">
+        <span style="font-size:11px; color:var(--navy); display:flex; align-items:center; gap:5px;"><span class="lg-dot" style="background:#2fa768;"></span><span data-i18n="lbl_income">Income</span></span>
+        <span style="font-size:11px; color:var(--navy); display:flex; align-items:center; gap:5px;"><span class="lg-dot" style="background:#3b6fd6;"></span><span data-i18n="lbl_expense">Expense</span></span>
+      </div>
+    </div>
+
+    <!-- Top merchants -->
+    <div class="report-card">
+      <h4 data-i18n="top_merchants">Top Merchants</h4>
+      <div class="merchant-row"><span class="rank">1</span><span class="m-name">Jarir</span><span class="m-amt">1,200 SAR</span></div>
+      <div class="merchant-row"><span class="rank">2</span><span class="m-name">STC</span><span class="m-amt">840 SAR</span></div>
+      <div class="merchant-row"><span class="rank">3</span><span class="m-name">Tamara</span><span class="m-amt">640 SAR</span></div>
+      <div class="merchant-row"><span class="rank">4</span><span class="m-name">Noon</span><span class="m-amt">510 SAR</span></div>
+    </div>
+
+    <!-- Namaa tips -->
+    <div class="report-card">
+      <h4 data-i18n="namaa_tips">Namaa Tips</h4>
+      <div class="report-ai-row">
+        <div class="bot-avatar-sm"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M8 8h8a2 2 0 012 2v7a2 2 0 01-2 2H8a2 2 0 01-2-2v-7a2 2 0 012-2z"/><circle cx="9" cy="13" r="1" fill="#fff" stroke="none"/><circle cx="15" cy="13" r="1" fill="#fff" stroke="none"/></svg></div>
+        <p data-i18n="namaa_tip_text">Your restaurant spending went up 18%. If you saved SAR 300/week, you could reach your goal 2 months sooner.</p>
+      </div>
+      <button class="btn-outline-sm" onclick="go('chat')" data-i18n="all_tips">All Tips</button>
+    </div>
+
+    <!-- Savings goals -->
+    <div class="report-card">
+      <h4 data-i18n="savings_goals">Savings Goals</h4>
+      <div class="goal-row">
+        <div class="goal-top"><span data-i18n="goal_car">Buy a car</span><span>72%</span></div>
+        <div class="goal-bar-track"><div class="goal-bar-fill" style="width:72%;"></div></div>
+      </div>
+      <div class="goal-row">
+        <div class="goal-top"><span data-i18n="goal_emergency">Emergency fund</span><span>40%</span></div>
+        <div class="goal-bar-track"><div class="goal-bar-fill" style="width:40%;"></div></div>
+      </div>
+      <div class="goal-row">
+        <div class="goal-top"><span data-i18n="goal_travel">Travel</span><span>25%</span></div>
+        <div class="goal-bar-track"><div class="goal-bar-fill" style="width:25%;"></div></div>
+      </div>
+    </div>
+
+    <!-- Monthly achievements -->
+    <div class="report-card">
+      <h4 data-i18n="monthly_achievements">This Month's Achievements</h4>
+      <div class="achievement-row"><span class="a-emoji">🏆</span><span data-i18n="achv1">Saved more than last month</span></div>
+      <div class="achievement-row"><span class="a-emoji">🔥</span><span data-i18n="achv2">7 days without unnecessary purchases</span></div>
+      <div class="achievement-row"><span class="a-emoji">🪙</span><span data-i18n="achv3">Earned +320 coins</span></div>
+    </div>
+
+    <div class="bottom-nav">
+      <button onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-1.7-1L15 3h-4l-.3 2.6a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.4L6.6 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 001.7 1L11 21h4l.3-2.6a7.6 7.6 0 001.7-1l2.4 1 2-3.4z"/></svg></button>
+      <button onclick="enterHistory('transaction')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l4 2"/></svg></button>
+      <button onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 001 1h10a1 1 0 001-1v-9"/></svg></button>
+      <button onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4.5-6 7-6s6 2 7 6"/></svg></button>
+      <button class="active" onclick="go('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 15v-3M12 15V8M17 15v-5"/></svg></button>
+    </div>
+  </div>
+
+  <!-- 8. SETTINGS -->
+  <div class="screen" id="screen-settings">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div class="brand"><div class="brand-mark" style="font-size:20px"><span>نمـــاء</span><span class="en-n" style="font-size:20px">N</span></div><div class="brand-tag" style="font-size:8px">نماء يبدأ بقرار ذكي</div></div>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10.5" x2="20" y2="10.5"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="4" y1="19.5" x2="20" y2="19.5"/></svg></button>
+    </div>
+    <h1 class="page-title" style="font-size:22px; text-align:left;" data-i18n="settings_title">Settings</h1>
+
+    <div class="profile-head">
+      <div class="avatar" id="settings-avatar">AA</div>
+      <div class="names">
+        <h3 id="settings-name">Abdullah Al-Saud</h3>
+        <p>+966 50 XXX XXXX</p>
+      </div>
+    </div>
+
+    <div class="settings-group-label" data-i18n="pref_group">Preferences</div>
+    <div class="settings-row" onclick="toggleDarkMode(this)">
+      <div class="left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z"/></svg><span class="lab" data-i18n="dark_mode">Dark Mode</span></div>
+      <div class="toggle" id="dark-toggle"></div>
+    </div>
+    <div class="settings-row" onclick="toggleRow(this)">
+      <div class="left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg><span class="lab" data-i18n="notifications">Notifications</span></div>
+      <div class="toggle on"></div>
+    </div>
+    <div class="settings-row" onclick="toggleLanguage(this)">
+      <div class="left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg><span class="lab" data-i18n="language">Language</span></div>
+      <div class="toggle" id="lang-toggle"></div>
+    </div>
+
+    <div class="settings-group-label" data-i18n="security_group">Security &amp; Privacy</div>
+    <div class="settings-row">
+      <div class="left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z"/><path d="M9 12l2 2 4-4"/></svg><span class="lab" data-i18n="security">Security</span></div>
+      <span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="settings-row">
+      <div class="left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2M20 8V6a2 2 0 00-2-2h-2M20 16v2a2 2 0 01-2 2h-2"/><circle cx="9" cy="10" r="0.8" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="0.8" fill="currentColor" stroke="none"/><path d="M9 15c1 1 5 1 6 0"/></svg><span class="lab" data-i18n="faceid">Face ID / Touch ID</span></div>
+      <span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="settings-row">
+      <div class="left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span class="lab" data-i18n="privacy">Privacy</span></div>
+      <span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="active" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-1.7-1L15 3h-4l-.3 2.6a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.4L6.6 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 001.7 1L11 21h4l.3-2.6a7.6 7.6 0 001.7-1l2.4 1 2-3.4z"/></svg></button>
+      <button onclick="enterHistory('transaction')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l4 2"/></svg></button>
+      <button onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 001 1h10a1 1 0 001-1v-9"/></svg></button>
+      <button onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4.5-6 7-6s6 2 7 6"/></svg></button>
+      <button onclick="go('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 15v-3M12 15V8M17 15v-5"/></svg></button>
+    </div>
+  </div>
+
+  <!-- 9. PROFILE -->
+  <div class="screen" id="screen-profile">
+    <div class="topbar">
+      <button class="icon-btn" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div class="brand"><div class="brand-mark" style="font-size:20px"><span>نمـــاء</span><span class="en-n" style="font-size:20px">N</span></div><div class="brand-tag" style="font-size:8px">نماء يبدأ بقرار ذكي</div></div>
+      <button class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="10.5" x2="20" y2="10.5"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="4" y1="19.5" x2="20" y2="19.5"/></svg></button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; align-items:center; margin-bottom:8px;">
+      <div class="avatar" id="profile-avatar" style="width:64px;height:64px;font-size:20px;margin-bottom:10px;">AA</div>
+      <h3 id="profile-name-display" style="color:var(--navy); font-size:17px;">Abdullah bin Salman Al-Saud</h3>
+      <p id="profile-phone-sub" style="color:var(--muted); font-size:12px; margin-top:2px; display:none;"></p>
+    </div>
+    <div style="display:flex; justify-content:center;">
+      <div class="premium-badge" data-i18n="premium_badge">★ Premium Member</div>
+    </div>
+
+    <div class="settings-group-label" data-i18n="personal_info_group">Personal Information</div>
+    <div class="settings-row">
+      <div class="left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c1-4 4-6 6.5-6s5.5 2 6.5 6"/></svg><div><div class="lab" data-i18n="full_name">Full Name</div><div class="sub" id="profile-fullname-sub">Abdullah bin Salman Al-Saud</div></div></div>
+      <span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="settings-row">
+      <div class="left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><div class="lab" data-i18n="email_address">Email Address</div><div class="sub" id="profile-email-sub" style="font-style:italic;">Not added yet</div></div></div>
+      <span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="settings-row">
+      <div class="left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="12" r="2"/><path d="M6 16c0.5-1.5 1.7-2.3 2.5-2.3S11 14.5 11 16"/><path d="M14 9h4M14 12h4M14 15h2"/></svg><div><div class="lab" data-i18n="national_id">National ID / IQRAM</div><div class="sub" id="profile-nationalid-sub" style="font-style:italic;">10-digit ID number</div></div></div>
+      <span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </div>
+
+    <div class="settings-group-label" data-i18n="security_group">Security &amp; Privacy</div>
+    <div class="settings-row">
+      <div class="left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><div><div class="lab" data-i18n="change_password">Change Password</div></div></div>
+      <span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="settings-row">
+      <div class="left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2M20 8V6a2 2 0 00-2-2h-2M20 16v2a2 2 0 01-2 2h-2"/><circle cx="9" cy="10" r="0.8" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="0.8" fill="currentColor" stroke="none"/><path d="M9 15c1 1 5 1 6 0"/></svg><div><div class="lab" data-i18n="biometric_login">Biometric Login</div><div class="sub" data-i18n="biometric_sub">Face ID &amp; Fingerprint</div></div></div>
+      <span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </div>
+    <div class="settings-row">
+      <div class="left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z"/><path d="M9 12l2 2 4-4"/></svg><div><div class="lab" data-i18n="two_factor">Two-Factor Authentication</div></div></div>
+      <span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </div>
+
+    <div class="bottom-nav">
+      <button onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-1.7-1L15 3h-4l-.3 2.6a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.4L6.6 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 001.7 1L11 21h4l.3-2.6a7.6 7.6 0 001.7-1l2.4 1 2-3.4z"/></svg></button>
+      <button onclick="enterHistory('transaction')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l4 2"/></svg></button>
+      <button onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10v9a1 1 0 001 1h10a1 1 0 001-1v-9"/></svg></button>
+      <button class="active" onclick="go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4.5-6 7-6s6 2 7 6"/></svg></button>
+      <button onclick="go('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 15v-3M12 15V8M17 15v-5"/></svg></button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function updateClock(){
+  const el = document.getElementById('status-clock');
+  if(!el) return;
+  const now = new Date();
+  let h = now.getHours();
+  const m = now.getMinutes().toString().padStart(2,'0');
+  el.textContent = h + ':' + m;
+}
+updateClock();
+setInterval(updateClock, 15000);
+
+function go(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  window.scrollTo(0,0);
+}
+function selectRadio(onId, offId){
+  document.getElementById(onId).classList.add('selected');
+  document.getElementById(offId).classList.remove('selected');
+}
+function advisorContinue(){
+  const hasIncomingPayments = document.getElementById('opt1').classList.contains('selected');
+  if(hasIncomingPayments){
+    go('linkbnpl');
+  } else {
+    go('budgetcalc');
+  }
+}
+function toggleRow(row){
+  const t = row.querySelector('.toggle');
+  if(t) t.classList.toggle('on');
+}
+function toggleDarkMode(row){
+  document.getElementById('device').classList.toggle('dark-mode');
+  document.getElementById('dark-toggle').classList.toggle('on');
+}
+
+/* ---------- History tab filter ---------- */
+function filterHistory(cat, btn){
+  document.querySelectorAll('.tab-pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  const rows = document.querySelectorAll('#history-list .history-row');
+  let visible = 0;
+  rows.forEach(r=>{
+    const show = cat === 'all' || r.dataset.cat === cat;
+    r.style.display = show ? 'flex' : 'none';
+    if(show) visible++;
+  });
+  document.getElementById('history-empty').style.display = visible === 0 ? 'block' : 'none';
+}
+
+function enterHistory(mode){
+  go('history');
+  const tabAll = document.querySelector('.tab-pill[data-tab="all"]');
+  const tabTxn = document.querySelector('.tab-pill[data-tab="transaction"]');
+  const tabRew = document.querySelector('.tab-pill[data-tab="reward"]');
+  if(mode === 'transaction'){
+    tabAll.style.display = 'none';
+    tabRew.style.display = 'none';
+    tabTxn.style.display = 'inline-block';
+    filterHistory('transaction', tabTxn);
+  } else if(mode === 'reward'){
+    tabAll.style.display = 'none';
+    tabTxn.style.display = 'none';
+    tabRew.style.display = 'inline-block';
+    filterHistory('reward', tabRew);
+  } else {
+    tabAll.style.display = 'inline-block';
+    tabTxn.style.display = 'inline-block';
+    tabRew.style.display = 'inline-block';
+    filterHistory('all', tabAll);
+  }
+}
+
+/* ---------- Chat ---------- */
+function appendMessage(text, who, containerId, scrollElId, isHtml){
+  containerId = containerId || 'chat-messages';
+  scrollElId = scrollElId || 'screen-chat';
+  const wrap = document.getElementById(containerId);
+  const row = document.createElement('div');
+  row.className = 'msg-row ' + who;
+  const bubble = document.createElement('div');
+  bubble.className = 'msg';
+  if(isHtml){ bubble.innerHTML = text; } else { bubble.textContent = text; }
+  row.appendChild(bubble);
+  wrap.appendChild(row);
+  const scrollEl = document.getElementById(scrollElId);
+  scrollEl.scrollTo({top: scrollEl.scrollHeight, behavior:'smooth'});
+  return row;
+}
+
+function saudiHype(){
+  if(currentLang === 'ar'){
+    const titles = userGender === 'female'
+      ? ["يا بطلة", "يا نجمة", "يا مبدعة", "يا محترفة", "يا شاطرة", "يا كبيرة"]
+      : ["يا بطل", "يا نجم", "يا وحش", "يا محترف", "يا شاطر", "يا كبير"];
+    const t = titles[Math.floor(Math.random() * titles.length)];
+    return t + " " + userName;
+  }
+  const titlesEn = ["champ", "superstar", "legend", "rockstar", "boss"];
+  const t = titlesEn[Math.floor(Math.random() * titlesEn.length)];
+  return userName + " you " + t;
+}
+
+function getSavingsTier(){
+  const completed = document.querySelectorAll('.task-row.done').length;
+  if(completed >= 5) return 'green';
+  if(completed >= 2) return 'yellow';
+  return 'red';
+}
+
+function savingsReviewReply(){
+  const tier = getSavingsTier();
+  const msgs = currentLang === 'ar' ? {
+    green: "ما شاء الله عليك! 👏 وفّرت زين هالشهر، واضح إنك " + g("ماسك","ماسكة") + " ميزانيتك. " + g("استمر","استمري") + " على هالوتيرة، وهدفك صار أقرب.",
+    yellow: "أمورك طيبة، لكن يمديك أفضل. 🌱 لو خففت شوي من الكماليات، بتلاحظ فرق حلو بتوفيرك الشهر الجاي.",
+    red: "ولا يهمك، تصير. 🤝 صرفك هالشهر أعلى من المعتاد، لكن الشهر الجاي فرصة تعوض فيها. خلّنا نحط لك خطة بسيطة تساعدك."
+  } : {
+    green: "Amazing work! 👏 You saved really well this month \u2014 you're clearly on top of your budget. Keep this pace up, your goal is getting closer.",
+    yellow: "You're doing okay, but there's room to improve. 🌱 Cutting back a bit on extras would make a nice difference in next month's savings.",
+    red: "No worries, it happens. 🤝 Your spending was higher than usual this month, but next month is a fresh shot to make up for it. Let's put together a simple plan to help you."
+  };
+  return msgs[tier];
+}
+
+function botReplyFor(text){
+  const t = text.toLowerCase();
+  const hype = saudiHype();
+  const replies = currentLang === 'ar' ? {
+    save: "خلني أشيك على مصاريفك هالأسبوع... " + g("تقدر","تقدرين") + " توفر تقريبًا 350 ريال بالشهر لو قللت من التوصيل شوي. أسوي لك هدف ادخار تلقائي عليها؟",
+    saveSuccess: "ماشاءالله عليك " + hype + "! 🔥 وفرت رهيب هالأسبوع، كذا " + g("تستاهل","تستاهلين") + " تفعّل هدف جديد وتضاعف الرقم!",
+    spent: "شكلك صرفت كثير هالأسبوع " + hype + " 😅 لازم نمسك الفرامل شوي ونسوي خطة توفير قبل لا يخلص الشهر.",
+    goalAchieved: "🎊 ألف مبروك " + hype + "! وفرت أول مبلغ لك SAR 500 🎉 " + g("استمر","استمري") + " على هالوتيرة وهدفك الجاي قاب قوسين!",
+    tamara: "لو " + g("تسدد","تسددين") + " قسط تمارا بدري بتتفادى أي رسوم تأخير وترفع تقييمك الائتماني. وضعك المالي تمام، " + g("تقدر","تقدرين") + " تسدده الحين بدون ما يأثر على ميزانيتك.",
+    tabby: "دفعات تابي عندك زينة لين الحين. لو " + g("تسدد","تسددين") + " اللي جاي قبل ميعاده بـ3 أيام بتتفادى أي رسوم تأخير.",
+    budget: "خلنا نسوي ميزانية سريعة: 50% أساسيات، 30% كماليات، 20% ادخار. أفعّل لك تنبيه أسبوعي على هالتقسيم؟",
+    invest: "قبل لا " + g("تدخل","تدخلين") + " تستثمر، خلّك " + g("متأكد","متأكدة") + " إن عندك مبلغ طوارئ يكفيك 3 إلى 6 شهور. بعدها " + g("تقدر","تقدرين") + " تبدأ بصناديق قليلة المخاطرة بالسوق السعودي.",
+    debt: "عشان " + g("تخلص","تخلصين") + " من الديون بسرعة، " + g("ابدأ","ابدئي") + " بسداد اللي عليه أعلى رسوم أول، و" + g("كمّل","كمّلي") + " الحد الأدنى على الباقي.",
+    goal: g("تبي","تبين") + " تسوي هدف ادخار جديد؟ " + g("قلي","قوليلي") + " المبلغ والمدة وأنا أرتب لك تحويلات شهرية تناسب دخلك.",
+    income: "ينصح " + g("تحجز","تحجزين") + " 20% من راتبك للادخار أول شي قبل أي مصروف ثاني. أفعّل لك تحويل تلقائي؟",
+    coins: "رصيدك من الكوينز يزيد كل ما " + g("تكمل","تكملين") + " مهمة أو تحدي أسبوعي بصفحة المكافآت — " + g("جرّب","جربي") + " التحديات الجديدة و" + g("شوف","شوفي") + " كم بتجمع يا " + userName + "!",
+    car: "قبل لا " + g("تشتري","تشترين") + " سيارة، شيك على قسطها الشهري لا يتجاوز 25% من راتبك، واحسب معها التأمين والصيانة السنوية — كثير ناس ينسون هذي وتفاجئهم.",
+    loanVsLease: "التأجير التمويلي أنسب لو " + g("تبي","تبين") + " تجدد كل فترة ومو مهتم بالتملك. أما التمويل/القرض أفضل لو " + g("تبي","تبين") + " تملك السيارة على المدى الطويل — بيوفر لك بالتكلفة الإجمالية بعد سنوات.",
+    default: "بخصوص سؤالك، خليني أشيك على وضعك المالي... من اللي أشوفه " + hype + "، " + g("راقب","راقبي") + " مصروفك هالأسبوع و" + g("استفد","استفيدي") + " من التحديات والمهام اليومية عشان تكبّر رصيدك."
+  } : {
+    save: "Let me check your spending this week... you could save around SAR 350/month by trimming delivery orders. Want me to set up an automatic savings goal for that?",
+    saveSuccess: "Whoa, nicely done " + hype + "! 🔥 You saved a solid amount this week — you deserve to start a new goal and double it!",
+    spent: "Looks like you spent a lot this week, " + hype + " 😅 Let's ease off the gas and put together a quick savings plan before the month wraps up.",
+    goalAchieved: "🎊 Congratulations " + hype + "! You saved your first SAR 500 🎉 Keep this pace up, your next goal is right around the corner!",
+    tamara: "Paying your Tamara installment early avoids potential late fees and helps your credit standing. Your balance looks good — you can pay it now without touching your core budget.",
+    tabby: "Your current Tabby payments are within a safe range. Settling the next one 3 days early would help you dodge any late fees.",
+    budget: "Let's set a budget: try 50% needs, 30% wants, 20% savings. Want me to turn on weekly alerts based on that split?",
+    invest: "Before investing, make sure you have an emergency fund covering 3-6 months of expenses. After that, low-risk funds tracking the Saudi market are a solid start.",
+    debt: "To pay down debt faster, tackle the highest fee/profit-rate balance first, while keeping minimum payments on the rest.",
+    goal: "Want to set a new savings goal? Tell me the amount and timeframe and I'll split it into automatic monthly transfers that fit your income.",
+    income: "It's recommended to set aside 20% of your income for savings before anything else — want me to set up an automatic transfer?",
+    coins: "Your coin balance grows every time you complete a task or weekly challenge on the Rewards page — try the new challenges and see how much you can stack up, " + userName + "!",
+    car: "Before buying a car, make sure the monthly payment stays under 25% of your income, and factor in insurance and yearly maintenance too — a lot of people forget those and get caught out.",
+    loanVsLease: "Leasing makes more sense if you like renewing every few years and don't care about ownership. Financing/a loan is better if you want to own the car long-term — it saves you more in total cost after a few years.",
+    default: "About your question \u2014 let me check your financial activity... Based on what I'm seeing, " + hype + ", keep an eye on this week's budget and knock out some challenges to grow your balance."
+  };
+  const negativeSavingWords = ['صرفت', 'ما وفرت', 'ماوفرت', 'مو وفرت', 'ما قدرت اوفر', 'خلصت فلوسي', 'طلعت من راتبي', 'مافي توفير', "didn't save", 'did not save', 'no savings', 'spent too much', 'overspent', 'spent'];
+  const goalAchievedWords = ['حققت هدف', 'حققت الهدف', 'خلصت الهدف', 'وصلت الهدف', 'achieved my goal', 'completed my goal', 'reached my goal'];
+  const savingsReviewWords = ['رايك بتوفيري', 'رأيك بتوفيري', 'توفيري هالشهر', 'توفيري هذا الشهر', 'كيف توفيري', 'وضع توفيري', 'how is my saving', "how's my saving", 'what do you think of my savings', 'my savings this month', 'review my savings'];
+
+  if(savingsReviewWords.some(w => t.includes(w))) return savingsReviewReply();
+  if(goalAchievedWords.some(w => t.includes(w))) return replies.goalAchieved;
+  if(negativeSavingWords.some(w => t.includes(w))) return replies.spent;
+  if(t.includes('وفرت') || (t.includes('saved') && !t.includes('no savings'))) return replies.saveSuccess;
+  if((t.includes('قرض') && t.includes('تأجير')) || (t.includes('loan') && t.includes('lease'))) return replies.loanVsLease;
+  if(t.includes('سيارة') || t.includes('car')) return replies.car;
+  if(t.includes('save') || t.includes('وفر') || t.includes('ادخار')) return replies.save;
+  if(t.includes('tamara') || t.includes('تمارا')) return replies.tamara;
+  if(t.includes('tabby') || t.includes('تابي')) return replies.tabby;
+  if(t.includes('budget') || t.includes('ميزانية')) return replies.budget;
+  if(t.includes('invest') || t.includes('استثمار')) return replies.invest;
+  if(t.includes('debt') || t.includes('loan') || t.includes('دين') || t.includes('قرض')) return replies.debt;
+  if(t.includes('goal') || t.includes('هدف')) return replies.goal;
+  if(t.includes('income') || t.includes('salary') || t.includes('دخل') || t.includes('راتب')) return replies.income;
+  if(t.includes('coin') || t.includes('reward') || t.includes('كوين') || t.includes('مكاف')) return replies.coins;
+  return replies.default;
+}
+
+function showTyping(containerId, scrollElId){
+  containerId = containerId || 'chat-messages';
+  scrollElId = scrollElId || 'screen-chat';
+  const wrap = document.getElementById(containerId);
+  const row = document.createElement('div');
+  row.className = 'msg-row bot typing-row';
+  row.id = 'typing-indicator-' + containerId;
+  row.innerHTML = '<div class="msg"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+  wrap.appendChild(row);
+  const scrollEl = document.getElementById(scrollElId);
+  scrollEl.scrollTo({top: scrollEl.scrollHeight, behavior:'smooth'});
+}
+function hideTyping(containerId){
+  containerId = containerId || 'chat-messages';
+  const el = document.getElementById('typing-indicator-' + containerId);
+  if(el) el.remove();
+}
+
+let lastPurchaseContext = null;
+let activeChatContext = null;
+
+function detectPurchase(text){
+  const match = text.match(/(\d{2,6})\s*(ريال|ريالات|sar|rial|reyal)/i);
+  if(!match) return null;
+  const amount = parseInt(match[1], 10);
+  let item = text.slice(0, match.index).trim();
+  item = item.replace(/^(أبغى|ابغى|أبي|ابي|أشتري|اشتري|أشتري لي|i want to buy|want to buy|buy|buy a|buy an)\s*/i, '').trim();
+  if(!item) item = currentLang === 'ar' ? 'الغرض' : 'this item';
+  const delayDays = Math.max(1, Math.round(amount / 122));
+  return {item, amount, delayDays};
+}
+
+function buildPurchaseCardHtml(p){
+  const msg = currentLang === 'ar'
+    ? `إذا شريته اليوم بيتأخر هدف السفر ${p.delayDays} يوم.`
+    : `If you buy it today, your travel goal will be delayed by ${p.delayDays} days.`;
+  const buyLabel = currentLang === 'ar' ? g('اشتر الآن','اشتري الآن') : 'Buy now';
+  const waitLabel = currentLang === 'ar' ? g('انتظر شهر','انتظري شهر') : 'Wait a month';
+  const saveLabel = currentLang === 'ar' ? g('وفر أكثر','وفري أكثر') : 'Save more';
+  return '<p style="margin-bottom:10px;">' + msg + '</p>'
+    + '<div style="display:flex; flex-direction:column; gap:6px;">'
+    + '<button class="chip" style="width:100%; text-align:center;" onclick="handlePurchaseChoice(\'buy\')">' + buyLabel + '</button>'
+    + '<button class="chip" style="width:100%; text-align:center;" onclick="handlePurchaseChoice(\'wait\')">' + waitLabel + '</button>'
+    + '<button class="chip" style="width:100%; text-align:center;" onclick="handlePurchaseChoice(\'save\')">' + saveLabel + '</button>'
+    + '</div>';
+}
+
+function handlePurchaseChoice(choice){
+  if(!lastPurchaseContext || !activeChatContext) return;
+  const p = lastPurchaseContext;
+  const containerId = activeChatContext.containerId;
+  const scrollId = activeChatContext.scrollId;
+  let reply;
+  if(choice === 'buy'){
+    reply = currentLang === 'ar'
+      ? `تمام، على راحتك! بس خلك ${g('متابع','متابعة')} هدف السفر، بيتأخر ${p.delayDays} يوم كذا.`
+      : `Alright, your call! Just keep an eye on your travel goal \u2014 it'll slip by ${p.delayDays} days.`;
+  } else if(choice === 'wait'){
+    reply = currentLang === 'ar'
+      ? `فكرة زينة! لو ${g('تنتظر','تنتظرين')} شهر ${g('تقدر','تقدرين')} توفر قيمتها من مصاريفك الجانبية، وهدف السفر ما يتأثر خالص.`
+      : `Smart move! Waiting a month means you can save up for it from side spending without touching your travel goal at all.`;
+  } else {
+    reply = currentLang === 'ar'
+      ? `يا سلام! لو ${g('تحط','تحطين')} ${Math.round(p.amount * 0.1)} ريال إضافية بالأسبوع، ${g('تقدر','تقدرين')} تجمعها بدون ما تأخر أي هدف ثاني.`
+      : `Love it! Setting aside an extra SAR ${Math.round(p.amount * 0.1)} a week would get you there without delaying any other goal.`;
+  }
+  appendMessage(reply, 'bot', containerId, scrollId);
+  lastPurchaseContext = null;
+}
+
+function getBotResponse(text){
+  const purchase = detectPurchase(text);
+  if(purchase){
+    lastPurchaseContext = purchase;
+    return {isCard: true, content: buildPurchaseCardHtml(purchase)};
+  }
+  return {isCard: false, content: botReplyFor(text)};
+}
+
+function processMessage(text, containerId, scrollId){
+  appendMessage(text, 'user', containerId, scrollId);
+  showTyping(containerId, scrollId);
+  setTimeout(()=>{
+    hideTyping(containerId);
+    activeChatContext = {containerId, scrollId};
+    const resp = getBotResponse(text);
+    appendMessage(resp.content, 'bot', containerId, scrollId, resp.isCard);
+  }, 1100);
+}
+
+function sendChat(){
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  processMessage(text, 'chat-messages', 'screen-chat');
+}
+function sendSuggested(chip){
+  const input = document.getElementById('chat-input');
+  input.value = chip.textContent;
+  sendChat();
+}
+
+function sendHomeChat(){
+  const input = document.getElementById('home-chat-input');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+  go('chat');
+  setTimeout(()=> processMessage(text, 'chat-messages', 'screen-chat'), 260);
+}
+
+/* ---------- Language toggle ---------- */
+let currentLang = 'en';
+let userName = 'Abdullah';
+let userEmail = '';
+let userPhone = '';
+let userNationalId = '';
+let userGender = 'male';
+
+function detectGender(name){
+  const trimmed = name.trim();
+  if(!trimmed) return 'male';
+  if(/[\u0600-\u06FF]/.test(trimmed) && /ة$/.test(trimmed)) return 'female';
+  const femaleNames = ['sara','sarah','fatima','fatma','noura','nora','reem','rim','layla','laila','hala','dana','lama','jana','rana','mona','muna','amal','huda','maha','wafa','alya','aliyah','maryam','mariam','asma','asmaa','lubna','ghada','nada','rawan','joud','jood','shatha','yara','farah','hind','lena','lina','abeer','ebtisam','ohood','ashwaq'];
+  const firstWord = trimmed.toLowerCase().split(/\s+/)[0];
+  if(femaleNames.includes(firstWord)) return 'female';
+  return 'male';
+}
+
+function g(male, female){
+  return userGender === 'female' ? female : male;
+}
+
+
+function nameInitials(name){
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if(parts.length === 0) return 'AA';
+  if(parts.length === 1) return (parts[0][0] + (parts[0][1] || parts[0][0])).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
+
+function updateUserName(){
+  document.getElementById('settings-name').textContent = userName;
+  document.getElementById('profile-name-display').textContent = userName;
+  document.getElementById('profile-fullname-sub').textContent = userName;
+  const init = nameInitials(userName);
+  document.getElementById('settings-avatar').textContent = init;
+  document.getElementById('profile-avatar').textContent = init;
+  applyLanguage(currentLang);
+}
+
+function updateProfileEmail(){
+  const el = document.getElementById('profile-email-sub');
+  if(userEmail){
+    el.textContent = userEmail;
+    el.style.fontStyle = 'normal';
+  } else {
+    el.textContent = i18n['email_not_set'][currentLang];
+    el.style.fontStyle = 'italic';
+  }
+}
+
+function updateProfilePhone(){
+  const el = document.getElementById('profile-phone-sub');
+  if(userPhone){
+    el.textContent = userPhone;
+    el.style.display = 'block';
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+function updateProfileNationalId(){
+  const el = document.getElementById('profile-nationalid-sub');
+  if(userNationalId){
+    el.textContent = userNationalId;
+    el.style.fontStyle = 'normal';
+  } else {
+    el.textContent = i18n['national_id_sub'][currentLang];
+    el.style.fontStyle = 'italic';
+  }
+}
+
+function clearFieldError(inputId, errorId, rule, isPattern){
+  const input = document.getElementById(inputId);
+  const error = document.getElementById(errorId);
+  const isValid = isPattern ? !rule.test(input.value) : input.value.length >= rule;
+  if(isValid){
+    input.classList.remove('field-invalid');
+    error.classList.remove('show');
+  }
+}
+
+function setFieldError(inputEl, errorEl, key){
+  errorEl.setAttribute('data-i18n', key);
+  errorEl.textContent = i18n[key][currentLang];
+  errorEl.classList.add('show');
+  inputEl.classList.add('field-invalid');
+}
+function clearFieldErrorEl(inputEl, errorEl){
+  inputEl.classList.remove('field-invalid');
+  errorEl.classList.remove('show');
+}
+function checkIdentifier(value){
+  const arabicPattern = /[\u0600-\u06FF]/;
+  const latinLetterPattern = /[a-zA-Z]/;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const hasAt = value.includes('@');
+  if(arabicPattern.test(value)) return {ok:false, key:'err_arabic_field'};
+  if(latinLetterPattern.test(value) && !hasAt) return {ok:false, key:'err_letters_need_at'};
+  if(hasAt && !emailRegex.test(value)) return {ok:false, key:'err_invalid_email'};
+  return {ok:true, isEmail:hasAt};
+}
+
+function checkPassword(value){
+  if(value.length < 8) return {ok:false, key:'err_short_password'};
+  if(!/[A-Z]/.test(value) || !/[a-z]/.test(value)) return {ok:false, key:'err_password_case'};
+  return {ok:true};
+}
+
+function clearPasswordFieldError(inputId, errorId){
+  const input = document.getElementById(inputId);
+  const error = document.getElementById(errorId);
+  const result = checkPassword(input.value);
+  if(result.ok) clearFieldErrorEl(input, error);
+}
+
+function clearIdentifierFieldError(inputId, errorId){
+  const input = document.getElementById(inputId);
+  const error = document.getElementById(errorId);
+  const result = checkIdentifier(input.value.trim());
+  if(result.ok) clearFieldErrorEl(input, error);
+}
+
+function clearEmailFieldError(){
+  clearIdentifierFieldError('login-email-input', 'login-email-error');
+}
+function clearSignupEmailFieldError(){
+  clearIdentifierFieldError('signup-email-input', 'signup-email-error');
+}
+function clearSignupConfirmError(){
+  const pass = document.getElementById('signup-password-input').value;
+  const confirm = document.getElementById('signup-confirm-input');
+  const error = document.getElementById('signup-confirm-error');
+  if(confirm.value === pass && confirm.value.length > 0) clearFieldErrorEl(confirm, error);
+}
+
+function validateLogin(){
+  const emailInput = document.getElementById('login-email-input');
+  const passInput = document.getElementById('login-password-input');
+  const emailError = document.getElementById('login-email-error');
+  const passError = document.getElementById('login-password-error');
+  const value = emailInput.value.trim();
+
+  let valid = true;
+
+  const idResult = checkIdentifier(value);
+  if(!idResult.ok){
+    setFieldError(emailInput, emailError, idResult.key);
+    valid = false;
+  } else {
+    clearFieldErrorEl(emailInput, emailError);
+  }
+
+  const passResult = checkPassword(passInput.value);
+  if(!passResult.ok){
+    setFieldError(passInput, passError, passResult.key);
+    valid = false;
+  } else {
+    clearFieldErrorEl(passInput, passError);
+  }
+
+  if(!valid) return;
+
+  userEmail = idResult.isEmail ? value : '';
+  userPhone = (!idResult.isEmail && value) ? value : '';
+  updateProfileEmail();
+  updateProfilePhone();
+  go('name');
+}
+
+function validateSignup(){
+  const emailInput = document.getElementById('signup-email-input');
+  const emailError = document.getElementById('signup-email-error');
+  const idInput = document.getElementById('signup-nationalid-input');
+  const idError = document.getElementById('signup-nationalid-error');
+  const passInput = document.getElementById('signup-password-input');
+  const passError = document.getElementById('signup-password-error');
+  const confirmInput = document.getElementById('signup-confirm-input');
+  const confirmError = document.getElementById('signup-confirm-error');
+  const termsCheckbox = document.getElementById('signup-terms-checkbox');
+  const termsError = document.getElementById('signup-terms-error');
+  const value = emailInput.value.trim();
+  const idValue = idInput.value.trim();
+
+  let valid = true;
+
+  const idResult = checkIdentifier(value);
+  if(!idResult.ok){
+    setFieldError(emailInput, emailError, idResult.key);
+    valid = false;
+  } else {
+    clearFieldErrorEl(emailInput, emailError);
+  }
+
+  if(!/^\d{10}$/.test(idValue)){
+    setFieldError(idInput, idError, 'err_national_id');
+    valid = false;
+  } else {
+    clearFieldErrorEl(idInput, idError);
+  }
+
+  const passResult = checkPassword(passInput.value);
+  if(!passResult.ok){
+    setFieldError(passInput, passError, passResult.key);
+    valid = false;
+  } else {
+    clearFieldErrorEl(passInput, passError);
+  }
+
+  if(confirmInput.value !== passInput.value || confirmInput.value.length === 0){
+    setFieldError(confirmInput, confirmError, 'err_password_mismatch');
+    valid = false;
+  } else {
+    clearFieldErrorEl(confirmInput, confirmError);
+  }
+
+  if(!termsCheckbox.checked){
+    setFieldError(termsCheckbox, termsError, 'err_terms_required');
+    valid = false;
+  } else {
+    clearFieldErrorEl(termsCheckbox, termsError);
+  }
+
+  if(!valid) return;
+
+  userEmail = idResult.isEmail ? value : '';
+  userPhone = (!idResult.isEmail && value) ? value : '';
+  userNationalId = idValue;
+  updateProfileEmail();
+  updateProfilePhone();
+  updateProfileNationalId();
+  go('name');
+}
+
+let selectedGenderChoice = 'male';
+function selectGenderOption(choice){
+  selectedGenderChoice = choice;
+  document.getElementById('gender-opt-male').classList.toggle('selected', choice === 'male');
+  document.getElementById('gender-opt-female').classList.toggle('selected', choice === 'female');
+}
+
+function saveUserName(){
+  const input = document.getElementById('name-input');
+  const val = input.value.trim();
+  userName = val || (currentLang === 'ar' ? 'عبدالله' : 'Abdullah');
+  userGender = selectedGenderChoice;
+  updateUserName();
+  go('alinmalogin');
+}
+
+function alinmaBankLogin(){
+  const otp = document.getElementById('alinmalogin-otp-input').value.trim();
+  if(!/^\d{4}$/.test(otp)){
+    alert(currentLang === 'ar' ? 'الرجاء إدخال رمز مكوّن من 4 أرقام' : 'Please enter a 4-digit code');
+    return;
+  }
+  alert(currentLang === 'ar' ? '✅ تم ربط حسابك في مصرف الإنماء بنجاح!' : '✅ Your Alinma Bank account was linked successfully!');
+  go('home');
+}
+
+function connectBnpl(provider, btn){
+  btn.textContent = currentLang === 'ar' ? 'متصل ✓' : 'Connected ✓';
+  btn.style.background = '#2f7d4f';
+  btn.onclick = null;
+  btn.style.cursor = 'default';
+}
+
+function calculateBudget(){
+  const goal = document.getElementById('budgetcalc-goal-input').value.trim();
+  const income = parseFloat(document.getElementById('budgetcalc-income-input').value);
+  if(!income || income <= 0){
+    alert(currentLang === 'ar' ? 'الرجاء إدخال دخلك الشهري' : 'Please enter your monthly income');
+    return;
+  }
+  const needs = Math.round(income * 0.5);
+  const wants = Math.round(income * 0.3);
+  const savings = Math.round(income * 0.2);
+  const goalLabel = goal || (currentLang === 'ar' ? 'هدفك' : 'your goal');
+  const box = document.getElementById('budgetcalc-result');
+  const html = currentLang === 'ar'
+    ? `<h4>ميزانيتك المقترحة لـ "${goalLabel}"</h4>
+       <ul>
+         <li>الاحتياجات الأساسية: SAR ${needs} (50%)</li>
+         <li>الكماليات: SAR ${wants} (30%)</li>
+         <li>الادخار نحو ${goalLabel}: SAR ${savings} (20%)</li>
+       </ul>
+       <div class="watch-out">بهالمعدل بتوفر SAR ${savings} كل شهر تلقائيًا نحو هدفك.</div>`
+    : `<h4>Your suggested budget for "${goalLabel}"</h4>
+       <ul>
+         <li>Core needs: SAR ${needs} (50%)</li>
+         <li>Wants: SAR ${wants} (30%)</li>
+         <li>Savings toward ${goalLabel}: SAR ${savings} (20%)</li>
+       </ul>
+       <div class="watch-out">At this rate you'll automatically save SAR ${savings} every month toward your goal.</div>`;
+  box.innerHTML = html;
+  box.style.display = 'block';
+}
+
+/* ---------- File upload + analysis (Contracts / Fraud) ---------- */
+const selectedFiles = {contracts:null, fraud:null};
+
+function handleFileSelect(evt, kind){
+  const file = evt.target.files[0];
+  if(!file) return;
+  selectedFiles[kind] = file.name;
+  document.getElementById(kind + '-upload-card').classList.add('has-file');
+  document.getElementById(kind + '-file-name').textContent = '✓ ' + file.name;
+}
+
+function setBtnLoading(btnId, isLoading, labelKey){
+  const btn = document.getElementById(btnId);
+  if(isLoading){
+    btn.dataset.originalText = btn.textContent;
+    btn.classList.add('loading');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>' + (i18n[labelKey] ? i18n[labelKey][currentLang] : btn.dataset.originalText);
+  } else {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+    applyLanguage(currentLang);
+  }
+}
+
+function analyzeContract(){
+  const file = selectedFiles.contracts;
+  if(!file){
+    alert(currentLang === 'ar' ? 'ارفع ملف أو صورة أولاً' : 'Please upload a file or image first');
+    return;
+  }
+  setBtnLoading('contracts-analyze-btn', true, 'analyzing_label');
+  setTimeout(()=>{
+    setBtnLoading('contracts-analyze-btn', false);
+    const box = document.getElementById('contracts-result');
+    const ext = (file.split('.').pop() || '').toLowerCase();
+    const isImage = ['jpg','jpeg','png'].includes(ext);
+    const typeNoteAr = isImage ? 'الملف صورة — تم استخراج النص منها قبل التحليل.' : 'تم تحليل مستند PDF مباشرة.';
+    const typeNoteEn = isImage ? 'This is an image file — text was extracted before analysis.' : 'PDF document analyzed directly.';
+    const t = currentLang === 'ar' ? {
+      h: 'ملخص "' + file + '"',
+      overview: typeNoteAr + ' بناءً على محتوى الملف المرسل، هذا يبدو أنه اتفاقية تمويل قياسية تتضمن جدول سداد شهري ورسوم إدارية ثابتة.',
+      terms: ['مدة العقد: 24 شهر بسداد شهري ثابت', 'نسبة الربح/الرسوم: موضحة في الصفحة 2', 'إمكانية السداد المبكر متاحة بدون رسوم إضافية', 'يتطلب تأمين على المبلغ الممول'],
+      watch: '⚠ انتبه: يوجد بند غرامة تأخير في حال التأخر عن السداد لأكثر من 10 أيام — راجع الصفحة 3 من "' + file + '" للتفاصيل.'
+    } : {
+      h: 'Summary of "' + file + '"',
+      overview: typeNoteEn + ' Based on the submitted file\u2019s content, this appears to be a standard financing agreement with a fixed monthly repayment schedule and administrative fees.',
+      terms: ['Term: 24 months with fixed monthly payments', 'Profit/fee rate: detailed on page 2', 'Early settlement is allowed with no extra charge', 'Requires insurance coverage on the financed amount'],
+      watch: '⚠ Watch out: there is a late-payment penalty clause if payment is delayed more than 10 days — see page 3 of "' + file + '" for details.'
+    };
+    box.innerHTML = '<h4>'+t.h+'</h4><p>'+t.overview+'</p><ul>'+t.terms.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="watch-out">'+t.watch+'</div>';
+    box.style.display = 'block';
+    box.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }, 1400);
+}
+
+function checkFraud(){
+  const file = selectedFiles.fraud;
+  const link = document.getElementById('fraud-link-input').value.trim();
+  if(!file && !link){
+    alert(currentLang === 'ar' ? 'أدخل رابطاً أو ارفع ملفاً للفحص' : 'Enter a link or upload a file to check');
+    return;
+  }
+  setBtnLoading('fraud-check-btn', true, 'checking_label');
+  setTimeout(()=>{
+    setBtnLoading('fraud-check-btn', false);
+    const box = document.getElementById('fraud-result');
+
+    let domain = '';
+    let urlLooksValid = false;
+    if(link){
+      try{
+        const withScheme = /^https?:\/\//i.test(link) ? link : 'https://' + link;
+        domain = new URL(withScheme).hostname.replace(/^www\./,'');
+        urlLooksValid = true;
+      } catch(e){ domain = link; urlLooksValid = false; }
+    }
+
+    const knownBanks = /^(alinma|snb|rajhi|namaa)\.(com|sa)$/i;
+    const suspiciousWords = /verify|secure|update|bonus|prize|free|urgent|winner/i.test(link);
+    const mimicsBank = /alinma|rajhi|snb|bank/i.test(domain) && !knownBanks.test(domain);
+
+    let level;
+    if(link && !urlLooksValid) level = 'medium';
+    else if(link && (suspiciousWords || mimicsBank)) level = 'high';
+    else if(!link && file) level = 'medium';
+    else level = 'low';
+
+    const target = link ? ('"' + domain + '"') : ('"' + file + '"');
+    const copy = currentLang === 'ar' ? {
+      low: {label:'خطر منخفض', summary:'فحصنا '+target+' ولم نجد مؤشرات احتيال واضحة.', reasons:['النطاق '+target+' لا يطابق نطاقات تصيّد معروفة','لا يحتوي على طلب مباشر لكلمة المرور أو رمز التحقق'], rec:'يبدو آمناً، لكن ما تشارك بيانات حساسة إلا إذا كنت متأكد من المصدر.'},
+      medium: {label:'خطر متوسط', summary:target+' يحتاج مراجعة يدوية إضافية للتأكد من مصدره.', reasons:['ما قدرنا نتحقق تلقائيًا من كامل المحتوى','ينصح بمراجعة اسم المرسل والسياق قبل أي إجراء'], rec:'تجنب إدخال أي بيانات مصرفية حتى تتأكد من مصدر '+target+'.'},
+      high: {label:'خطر مرتفع', summary:target+' يحمل عدة مؤشرات تصيّد احتيالي شائعة.', reasons:['يستخدم كلمات إلحاح مثل "تحقق" أو "تحديث فوري"','النطاق '+target+' لا يطابق النطاق الرسمي للبنك المذكور'], rec:'لا تفتح الرابط ولا تدخل أي بيانات — بلّغ عنه فورًا لبنكك.'}
+    } : {
+      low: {label:'Low Risk', summary:'We checked '+target+' and found no clear fraud indicators.', reasons:['Domain '+target+' does not match known phishing patterns','No direct request for password or OTP detected'], rec:'Looks safe, but never share sensitive info unless you\'re certain of the source.'},
+      medium: {label:'Medium Risk', summary:target+' needs a bit more manual review to confirm its source.', reasons:['We could not fully auto-verify the entire content','Recommend checking the sender name and context first'], rec:'Avoid entering any banking details until you confirm the source of '+target+'.'},
+      high: {label:'High Risk', summary:target+' shows several common phishing indicators.', reasons:['Uses urgency language like "verify" or "update now"','Domain '+target+' does not match the bank\'s official domain'], rec:'Do not open the link or enter any data — report it to your bank immediately.'}
+    };
+    const c = copy[level];
+    box.innerHTML = '<span class="risk-badge '+level+'">'+c.label+'</span><p>'+c.summary+'</p><ul>'+c.reasons.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="watch-out">'+c.rec+'</div>';
+    box.style.display = 'block';
+    box.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }, 1300);
+}
+
+/* ---------- Rewards: task completion + coin balance ---------- */
+let coinBalance = 2450;
+
+function updateCoinDisplays(){
+  const formatted = coinBalance.toLocaleString('en-US');
+  const home = document.getElementById('home-coin-balance');
+  const rewards = document.getElementById('rewards-balance-num');
+  if(home) home.textContent = formatted;
+  if(rewards) rewards.textContent = formatted;
+}
+
+function completeTask(row, points){
+  if(row.classList.contains('done')) return;
+  row.classList.add('done');
+  coinBalance += points;
+  updateCoinDisplays();
+  if(row.dataset.goal === 'true'){
+    const amount = 500;
+    const msg = currentLang === 'ar'
+      ? `🎊 ألف مبروك ${saudiHype()}! وفرت أول مبلغ لك SAR ${amount} 🎉 ${g('استمر','استمري')} على هالوتيرة وهدفك الجاي قاب قوسين!`
+      : `🎊 Congratulations ${saudiHype()}! You saved your first SAR ${amount} 🎉 Keep this pace up, your next goal is right around the corner!`;
+    setTimeout(()=> alert(msg), 200);
+  }
+}
+
+function redeemRewards(){
+  if(coinBalance < 100){
+    alert(currentLang === 'ar' ? 'ما عندك كوينز كافية للاستبدال بعد.' : 'Not enough coins to redeem yet.');
+    return;
+  }
+  coinBalance -= 100;
+  updateCoinDisplays();
+  alert(currentLang === 'ar' ? 'تم استبدال 100 عملة بنجاح! 🎉' : '100 coins redeemed successfully! 🎉');
+}
+
+const i18n = {
+  get_started: {en:"Get Started", ar:"ابدأ الآن"},
+  card_contracts_title: {en:"Simplify Contracts<br>&amp; Banking Services", ar:"تبسيط العقود<br>والخدمات المصرفية"},
+  card_contracts_desc: {en:"Understand any complex or confusing term easily", ar:"افهم أي بند معقّد أو غامض بسهولة"},
+  card_rewards_title: {en:"Rewards<br>&amp; Financial Incentives", ar:"المكافآت<br>والحوافز المالية"},
+  card_rewards_desc: {en:"Collect Coins and redeem them for rewards, offers, and more...", ar:"اجمع العملات واستبدلها بمكافآت وعروض والمزيد..."},
+  contracts_title: {en:"Simplify Contracts<br>&amp; Banking Services", ar:"تبسيط العقود<br>والخدمات المصرفية"},
+  contracts_desc: {en:"Upload any contract or banking document, and I will simplify it for you in clear language!", ar:"ارفع أي عقد أو مستند مصرفي، وسأبسّطه لك بلغة واضحة!"},
+  analyze_doc: {en:"Analyze Document", ar:"تحليل المستند"},
+  secure_note: {en:"Your files are 100% secure and will not be shared with anyone", ar:"ملفاتك آمنة 100% ولن تُشارك مع أي أحد"},
+  rewards_title: {en:"Rewards &amp;<br>Financial Incentives", ar:"المكافآت<br>والحوافز المالية"},
+  coins_label: {en:"Coins", ar:"عملة"},
+  coin_balance_label: {en:"Your Coin Balance", ar:"رصيد عملاتك"},
+  coin_history: {en:"Coin History ›", ar:"سجل العملات ›"},
+  bank_connected_title: {en:"Connected to Alinma Bank", ar:"مرتبط بمصرف الإنماء"},
+  bank_connected_sub: {en:"Rewards linked to your Alinma account", ar:"المكافآت مرتبطة بحسابك في مصرف الإنماء"},
+  todays_tasks: {en:"Today's Tasks", ar:"مهام اليوم"},
+  weekly_challenges: {en:"Weekly Challenges", ar:"تحديات الأسبوع"},
+  challenge1: {en:"No outside coffee for 5 days", ar:"بدون قهوة خارجية 5 أيام"},
+  challenge2: {en:"No food delivery for a full week", ar:"بدون طلبات توصيل أسبوع كامل"},
+  challenge3: {en:"Save 5% of every purchase this week", ar:"وفّر 5% من كل عملية شراء هالأسبوع"},
+  challenge4: {en:"Log an expense every day for 7 days", ar:"سجّل مصروفك يوميًا لمدة 7 أيام"},
+  task1: {en:"Save SAR 100 in your Alinma Bank account", ar:"وفّر 100 ريال في حساب مصرف الإنماء"},
+  task2: {en:"Stay Within Your Weekly Budget", ar:"التزم بميزانيتك الأسبوعية"},
+  task3: {en:"Pay Your Tamara Installment Early", ar:"ادفع قسط تمارا مبكراً"},
+  task4: {en:"Activate a Savings Goal", ar:"فعّل هدف ادخار"},
+  redeem_rewards: {en:"Redeem Rewards", ar:"استبدال المكافآت"},
+  login_title: {en:"Log in", ar:"تسجيل الدخول"},
+  login_email_ph: {en:"Email / Phone Number", ar:"البريد الإلكتروني / رقم الجوال"},
+  login_pass_ph: {en:"Password", ar:"كلمة المرور"},
+  login_hint1: {en:"• At least 8 characters", ar:"• 8 أحرف على الأقل"},
+  login_hint2: {en:"• Include at least one symbol", ar:"• تشمل رمزاً واحداً على الأقل"},
+  login_hint3: {en:"• Include an uppercase and a lowercase letter", ar:"• تشمل حرف كبير وحرف صغير"},
+  login_forgot: {en:"Forgot password?", ar:"نسيت كلمة المرور؟"},
+  login_next: {en:"Next", ar:"التالي"},
+  login_no_account: {en:"Don't have an account?", ar:"ليس لديك حساب؟"},
+  login_signup: {en:"Sign up", ar:"إنشاء حساب"},
+  home_hello: {en:"Hello {name}!", ar:"حيّاك الله {name}!"},
+  home_subtitle: {en:"Ready to assist you with your smart decisions", ar:"جاهز لمساعدتك في قراراتك الذكية"},
+  chat_online: {en:"Online · Ready to help", ar:"متصل · جاهز للمساعدة"},
+  chat_welcome: {en:"Hey {name}! I checked your account — you've got SAR 24,860 saved up and a solid weekly budget streak going. What do you want to plan today?", ar:"هلا {name}! شفت حسابك — عندك 24,860 ريال مدخرات وملتزم زين بالميزانية الأسبوعية. وش تحب نخطط له اليوم؟", ar_f:"هلا {name}! شفت حسابك — عندك 24,860 ريال مدخرات وملتزمة زين بالميزانية الأسبوعية. وش تحبين نخطط له اليوم؟"},
+  chat_input_ph: {en:"Type your question...", ar:"اكتب سؤالك..."},
+  chip1: {en:"How can I save more this month?", ar:"كيف أوفر أكثر هالشهر؟"},
+  chip2: {en:"Should I pay off Tamara early?", ar:"أسدد تمارا بدري ولا أخليه؟"},
+  chip3: {en:"Help me set a budget", ar:"ساعدني أسوي ميزانية"},
+  chip4: {en:"Should I buy a car?", ar:"هل أشتري سيارة؟"},
+  chip5: {en:"Loan or lease, which is better?", ar:"أيهما أفضل قرض أو تأجير؟"},
+  chip6: {en:"I want to buy a PS5 for 2200 SAR", ar:"أبغى أشتري PS5 بـ 2200 ريال"},
+  chip7: {en:"What do you think of my savings this month?", ar:"وش رايك بتوفيري هالشهر؟"},
+  home_search_ph: {en:"Ask your financial questions...", ar:"اسأل عن استفساراتك المالية..."},
+  card_advisor_title: {en:"AI<br>Financial Advisor", ar:"المستشار<br>المالي الذكي"},
+  card_advisor_desc: {en:"Plan · Analyze · Decide<br>Better decisions, smarter financial choices", ar:"خطط · حلل · قرر<br>قرارات أفضل وخيارات مالية أذكى"},
+  card_fraud_title: {en:"Fraud Detection<br>Assistant", ar:"مساعد كشف<br>الاحتيال"},
+  card_fraud_desc: {en:"Verify links, messages, and detect potential fraud attempts", ar:"تحقق من الروابط والرسائل واكتشف محاولات الاحتيال المحتملة"},
+  advisor_title: {en:"AI Financial Advisor", ar:"المستشار المالي الذكي"},
+  advisor_question: {en:"Do you have any incoming payments ?", ar:"هل لديك أي مدفوعات قادمة؟"},
+  advisor_opt1: {en:"Yes, I have incoming payments", ar:"نعم، لدي مدفوعات قادمة"},
+  advisor_opt2: {en:"No, I don't have any incoming payments", ar:"لا، ليس لدي أي مدفوعات قادمة"},
+  advisor_continue: {en:"continue", ar:"متابعة"},
+  fraud_title: {en:"Fraud Detection Assistant", ar:"مساعد كشف الاحتيال"},
+  fraud_desc: {en:"Verify links and messages and detect potential fraud attempts", ar:"تحقق من الروابط والرسائل واكتشف محاولات الاحتيال المحتملة"},
+  upload_text: {en:"Upload a file or image<br>PDF, JPG, PNG", ar:"ارفع ملفاً أو صورة<br>PDF, JPG, PNG"},
+  link_ph: {en:"Enter a link here...", ar:"أدخل رابطاً هنا..."},
+  check_now: {en:"Check Now", ar:"تحقق الآن"},
+  history_title: {en:"Financial History", ar:"السجل المالي"},
+  tab_all: {en:"All", ar:"الكل"},
+  tab_transactions: {en:"Transactions", ar:"المعاملات"},
+  tab_rewards: {en:"Rewards", ar:"المكافآت"},
+  total_savings: {en:"Total Savings", ar:"إجمالي المدخرات"},
+  this_week: {en:"This Week", ar:"هذا الأسبوع"},
+  see_all: {en:"See All", ar:"عرض الكل"},
+  h1_title: {en:"Alinma Bank Auto-Save", ar:"ادخار تلقائي - مصرف الإنماء"},
+  h1_sub: {en:"Weekly transfer completed", ar:"تم تحويل الدفعة الأسبوعية"},
+  h1_date: {en:"Today", ar:"اليوم"},
+  h2_title: {en:"Task Reward: Weekly Budget", ar:"مكافأة مهمة: الميزانية الأسبوعية"},
+  h2_sub: {en:"+15 coins credited", ar:"تم إضافة 15 عملة"},
+  h3_title: {en:"Tamara Installment Paid", ar:"تم دفع قسط تمارا"},
+  h3_sub: {en:"Early payment", ar:"دفعة مبكرة"},
+  h2_date: {en:"Yesterday", ar:"أمس"},
+  h4_title: {en:"Task Reward: Early Payment", ar:"مكافأة مهمة: الدفع المبكر"},
+  h4_sub: {en:"+30 coins credited", ar:"تم إضافة 30 عملة"},
+  h5_title: {en:"Panda Hypermarket", ar:"أسواق بنده"},
+  h5_sub: {en:"Card payment · SAR 186", ar:"دفع بالبطاقة · 186 ريال"},
+  h3_date: {en:"2 days ago", ar:"قبل يومين"},
+  no_activity: {en:"No activity found", ar:"لا يوجد نشاط"},
+  no_activity_sub: {en:"Your financial activities will appear here.", ar:"ستظهر أنشطتك المالية هنا."},
+  settings_title: {en:"Settings", ar:"الإعدادات"},
+  pref_group: {en:"Preferences", ar:"التفضيلات"},
+  dark_mode: {en:"Dark Mode", ar:"الوضع الليلي"},
+  notifications: {en:"Notifications", ar:"الإشعارات"},
+  language: {en:"Language", ar:"اللغة"},
+  security_group: {en:"Security & Privacy", ar:"الأمان والخصوصية"},
+  security: {en:"Security", ar:"الأمان"},
+  faceid: {en:"Face ID / Touch ID", ar:"بصمة الوجه / اللمس"},
+  privacy: {en:"Privacy", ar:"الخصوصية"},
+  premium_badge: {en:"★ Premium Member", ar:"★ عضو مميز"},
+  personal_info_group: {en:"Personal Information", ar:"المعلومات الشخصية"},
+  full_name: {en:"Full Name", ar:"الاسم الكامل"},
+  email_address: {en:"Email Address", ar:"البريد الإلكتروني"},
+  national_id: {en:"National ID / IQRAM", ar:"الهوية الوطنية / الإقامة"},
+  national_id_sub: {en:"10-digit ID number", ar:"رقم مكون من 10 أرقام"},
+  change_password: {en:"Change Password", ar:"تغيير كلمة المرور"},
+  biometric_login: {en:"Biometric Login", ar:"تسجيل الدخول البيومتري"},
+  biometric_sub: {en:"Face ID & Fingerprint", ar:"بصمة الوجه والإصبع"},
+  two_factor: {en:"Two-Factor Authentication", ar:"المصادقة الثنائية"},
+  name_prompt: {en:"What would you like us to call you?", ar:"وش تحب نسميك؟"},
+  name_ph: {en:"Your name", ar:"اسمك"},
+  name_continue: {en:"Continue", ar:"متابعة"},
+  gender_prompt: {en:"How should I speak with you?", ar:"وش تحب أكلمك؟"},
+  gender_male: {en:"Male", ar:"ولد"},
+  gender_female: {en:"Female", ar:"بنت"},
+  alinmalogin_title: {en:"Alinma Bank will contact you to complete the linking process securely", ar:"سيتم الاتصال بك من بنك الإنماء لإتمام عملية الربط بشكل آمن"},
+  alinmalogin_desc: {en:"Enter the 4-digit code sent to you by Alinma Bank to confirm the connection.", ar:"أدخل الرمز المكوّن من 4 أرقام اللي وصلك من بنك الإنماء لتأكيد الربط."},
+  alinmalogin_otp_ph: {en:"••••", ar:"••••"},
+  alinmalogin_btn: {en:"Confirm Linking", ar:"تأكيد الربط"},
+  alinmalogin_footer: {en:"🔒 Secured by Alinma Bank", ar:"🔒 مؤمّن من بنك الإنماء"},
+  linkbnpl_title: {en:"Link Your Tabby / Tamara Account", ar:"اربط حسابك في تابي / تمارا"},
+  linkbnpl_desc: {en:"Connect your BNPL accounts so Namaa can track your installments and remind you before they're due.", ar:"اربط حسابات تابي وتمارا عشان نماء يتابع أقساطك وينبهك قبل موعد استحقاقها."},
+  linkbnpl_tabby_status: {en:"Not connected", ar:"غير مربوط"},
+  linkbnpl_tamara_status: {en:"Not connected", ar:"غير مربوط"},
+  linkbnpl_connect: {en:"Connect", ar:"ربط"},
+  linkbnpl_continue: {en:"Continue to Home", ar:"متابعة للرئيسية"},
+  budgetcalc_title: {en:"Let's Build Your Budget", ar:"خلنا نبني ميزانيتك"},
+  budgetcalc_desc: {en:"Since you don't have any BNPL installments, let's plan a simple budget around what you want.", ar:"بما إنه ما عندك أقساط تابي أو تمارا، خلنا نخطط ميزانية بسيطة حول اللي تبيه."},
+  budgetcalc_goal_ph: {en:"What are you budgeting for?", ar:"وش تبي توفر له؟"},
+  budgetcalc_income_ph: {en:"Monthly income (SAR)", ar:"الدخل الشهري (ريال)"},
+  budgetcalc_btn: {en:"Calculate", ar:"احسب"},
+  reports_title: {en:"Reports", ar:"التقارير"},
+  period_week: {en:"This Week", ar:"هذا الأسبوع"},
+  period_month: {en:"This Month", ar:"هذا الشهر"},
+  period_3months: {en:"3 Months", ar:"3 أشهر"},
+  period_year: {en:"Year", ar:"سنة"},
+  financial_summary: {en:"Financial Summary", ar:"ملخص مالي"},
+  lbl_income: {en:"Income", ar:"دخل"},
+  lbl_expense: {en:"Expense", ar:"مصروف"},
+  lbl_savings: {en:"Savings", ar:"توفير"},
+  ai_report_title: {en:"Namaa Smart Report", ar:"تقرير نماء الذكي"},
+  ai_report_text: {en:"You spent 12% less compared to last month, and stuck to 91% of your budget.", ar:"أنفقت أقل بـ 12% مقارنة بالشهر الماضي، والتزمت بميزانيتك بنسبة 91%."},
+  view_details: {en:"View Details", ar:"عرض التفاصيل"},
+  spending_analysis: {en:"Spending Analysis", ar:"تحليل المصروفات"},
+  cat_restaurants: {en:"Restaurants", ar:"مطاعم"},
+  cat_shopping: {en:"Shopping", ar:"تسوق"},
+  cat_bills: {en:"Bills", ar:"فواتير"},
+  cat_transport: {en:"Transport", ar:"مواصلات"},
+  cat_entertainment: {en:"Entertainment", ar:"ترفيه"},
+  income_expense_trend: {en:"Income & Expense Trend", ar:"اتجاه الإنفاق والدخل"},
+  top_merchants: {en:"Top Merchants", ar:"أكثر التجار"},
+  namaa_tips: {en:"Namaa Tips", ar:"نصائح نماء"},
+  namaa_tip_text: {en:"Your restaurant spending went up 18%. If you saved SAR 300/week, you could reach your goal 2 months sooner.", ar:"ارتفع إنفاقك على المطاعم بنسبة 18%. إذا وفرت 300 ريال أسبوعيًا ستصل لهدفك قبل شهرين."},
+  all_tips: {en:"All Tips", ar:"كل النصائح"},
+  savings_goals: {en:"Savings Goals", ar:"أهداف الادخار"},
+  goal_car: {en:"Buy a car", ar:"شراء سيارة"},
+  goal_emergency: {en:"Emergency fund", ar:"صندوق الطوارئ"},
+  goal_travel: {en:"Travel", ar:"السفر"},
+  monthly_achievements: {en:"This Month's Achievements", ar:"إنجازات الشهر"},
+  achv1: {en:"Saved more than last month", ar:"وفرت أكثر من الشهر الماضي"},
+  achv2: {en:"7 days without unnecessary purchases", ar:"7 أيام بدون شراء غير ضروري"},
+  achv3: {en:"Earned +320 coins", ar:"حصلت على +320 كوين"},
+  analyzing_label: {en:"Analyzing...", ar:"يتم التحليل..."},
+  checking_label: {en:"Checking...", ar:"يتم الفحص..."},
+  err_arabic_field: {en:"Please use English letters/numbers only", ar:"الرجاء استخدام حروف/أرقام إنجليزية فقط"},
+  err_short_password: {en:"Password must be at least 8 characters", ar:"كلمة المرور يجب أن تكون 8 أحرف على الأقل"},
+  err_password_case: {en:"Password must include an uppercase and a lowercase letter", ar:"كلمة المرور يجب أن تحتوي على حرف كبير وحرف صغير"},
+  err_invalid_email: {en:"Please enter a valid email (must include @ and a domain)", ar:"الرجاء إدخال بريد إلكتروني صحيح (يجب أن يحتوي على @ ونطاق)"},
+  err_letters_need_at: {en:"If using letters, this must be an email (include @)", ar:"إذا كتبت حروف، لازم تكون بريد إلكتروني (يحتوي على @)"},
+  signup_title: {en:"Create Account", ar:"إنشاء حساب"},
+  signup_nationalid_ph: {en:"National ID / Iqama", ar:"الهوية الوطنية / الإقامة"},
+  signup_confirm_ph: {en:"Confirm Password", ar:"تأكيد كلمة المرور"},
+  signup_terms: {en:"I agree to the Terms & Conditions", ar:"أوافق على الشروط والأحكام"},
+  signup_create_btn: {en:"Create Account", ar:"إنشاء الحساب"},
+  signup_have_account: {en:"Already have an account?", ar:"لديك حساب بالفعل؟"},
+  signup_login_link: {en:"Log in", ar:"تسجيل الدخول"},
+  err_national_id: {en:"Please enter a valid 10-digit National ID / Iqama number", ar:"الرجاء إدخال رقم هوية/إقامة صحيح مكوّن من 10 أرقام"},
+  err_password_mismatch: {en:"Passwords do not match", ar:"كلمتا المرور غير متطابقتين"},
+  err_terms_required: {en:"Please agree to the Terms & Conditions", ar:"الرجاء الموافقة على الشروط والأحكام"},
+  email_not_set: {en:"Not added yet", ar:"لم يُضف بعد"},
+  name_welcome: {en:"Welcome to Namaa", ar:"حيّاك الله في نماء"},
+  choose_language: {en:"Choose your language", ar:"اختر لغتك"}
+};
+
+function applyLanguage(lang){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(!i18n[key]) return;
+    const useFemale = lang === 'ar' && userGender === 'female' && i18n[key].ar_f;
+    const text = useFemale ? i18n[key].ar_f : i18n[key][lang];
+    el.textContent = text.replace('{name}', userName);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-html');
+    if(!i18n[key]) return;
+    const useFemale = lang === 'ar' && userGender === 'female' && i18n[key].ar_f;
+    const text = useFemale ? i18n[key].ar_f : i18n[key][lang];
+    el.innerHTML = text.replace('{name}', userName);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-ph');
+    if(i18n[key]) el.setAttribute('placeholder', i18n[key][lang]);
+  });
+}
+function toggleLanguage(row){
+  currentLang = currentLang === 'en' ? 'ar' : 'en';
+  document.getElementById('lang-toggle').classList.toggle('on');
+  applyLanguage(currentLang);
+}
+function selectLanguageOption(lang){
+  document.getElementById('lang-opt-en').classList.toggle('selected', lang === 'en');
+  document.getElementById('lang-opt-ar').classList.toggle('selected', lang === 'ar');
+  currentLang = lang;
+  document.getElementById('lang-toggle').classList.toggle('on', lang === 'ar');
+  applyLanguage(currentLang);
+}
+</script>
+</body>
+</html>
